@@ -1,0 +1,449 @@
+/* The image picker sits opposite the existing Pages menu. */
+.art-picker.at-wordmark:not(:focus-within) {visibility:hidden}
+.art-picker {
+  position: fixed;
+  z-index: 99;
+  bottom: 8px;
+  left: 8px;
+  display: flex;
+  align-items: center;
+  border-radius: 8px;
+  background: #202638;
+  box-shadow: 0 4px 18px #10172336, inset 0 0 0 1px #ffffff38;
+  color: white;
+  font: 530 14px/1.35 Inter, sans-serif;
+}
+.art-picker svg {
+  width: 18px;
+  height: 18px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.art-picker .art-section {
+  display: flex;
+  position: relative;
+  margin: 0;
+  font: inherit;
+}
+.art-section select, .art-options button {
+  height: 44px;
+  background: none;
+  color: inherit;
+  border-radius: 8px;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+.art-section select {
+  appearance: none;
+  padding: 0 34px 0 14px;
+  width: 132px;
+}
+.art-section :is(option, optgroup) { color: #202638; background: white }
+.art-section svg { position: absolute; right: 10px; top: 13px; pointer-events: none }
+.art-options {
+  display: flex;
+  align-items: center;
+  position: relative;
+}
+.art-options::before {
+  content: "";
+  position: absolute;
+  height: 23px;
+  border-left: 1px solid #ffffff45;
+}
+.art-options button { display: grid; place-items: center; width: 44px; padding: 0 }
+.art-picker :is(button,select):hover { background: #ffffff18 }
+.art-picker :is(button,select):focus-visible { outline: 2px solid white; outline-offset: -3px }
+.art-style select { width: 119px; padding: 0 24px 13px 4px; text-align: center }
+.art-style output {
+  position: absolute;
+  bottom: 4px;
+  left: 4px;
+  right: 24px;
+  text-align: center;
+  pointer-events: none;
+  color: #cad2e8;
+  font: 500 10px/1.15 Inter, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+:is(.directory,.garden) footer .base { padding-bottom: 64px }
+@media (max-width: 580px) {
+  .page-switcher.is-open ~ .art-picker { visibility: hidden }
+}
+@media (max-width: 468px) {
+  .art-picker { font-size: 12px }
+  .art-section select { padding: 0 21px 0 8px; width: 103px }
+  .art-section svg { right: 4px; width: 14px }
+  .art-style select { width: 91px; padding: 0 17px 12px 1px }
+  .art-style output { left: 1px; right: 17px }
+  .art-options button { width: 36px }
+}
+@media (max-width: 389px) {
+  .art-picker { flex-direction: column }
+  .art-picker > .art-section select { width: 163px; padding-left: 12px }
+  .art-picker > .art-section svg { right: 10px }
+  .art-options { border-top: 1px solid #ffffff38 }
+  .art-options::before { display: none }
+  footer .base { padding-bottom: 104px }
+}
+
+/* Only sections with an active study get image treatments. */
+.site-header[data-study] {
+  --veil: #0a0e12c9;
+  background: linear-gradient(var(--veil),var(--veil)), var(--artwork) center / cover;
+}
+.garden .site-header[data-study] { --veil: #e5f2dcd9 }
+.concept [data-study] .photo { background: var(--artwork) center / cover no-repeat }
+
+/* Match the colour around each landscape to its artwork when it extends
+   below the image, especially on the narrow, stacked hero layouts. */
+.hero[data-collection="daylight"] { --ground: #24261a }
+.hero[data-collection="gouache"]  { --ground: #320b28 }
+.hero[data-collection="clay"]     { --ground: #112433 }
+.hero[data-collection="noir"]     { --ground: #0c0c0c }
+.hero[data-collection="paper"]    { --ground: #073c33 }
+.hero[data-collection="coast"]    { --ground: #0c3440 }
+.hero[data-collection="etching"]  { --ground: #122333 }
+.hero[data-collection="neon"]     { --ground: #100834 }
+.hero[data-collection="mosaic"]   { --ground: #172752 }
+.hero[data-collection="dream"]    { --ground: #192039 }
+.hero[data-collection="voice"]   { --ground: #151f1c }
+.hero[data-collection="distance"] { --ground: #261810 }
+.hero[data-collection="listen"]  { --ground: #20272e }
+.hero[data-collection="loss"]    { --ground: #2a2017 }
+.hero[data-collection="support"] { --ground: #132827 }
+.hero[data-collection="return"]  { --ground: #24251e }
+.hero[data-collection="roles"]   { --ground: #29221e }
+.hero[data-collection="limits"]  { --ground: #251e22 }
+.hero[data-collection="repair"]  { --ground: #2d211b }
+.hero[data-collection="trust"]   { --ground: #151b28 }
+.hero[data-collection="between"]  { --ground: #200718 }
+.hero[data-collection="crossing"] { --ground: #042e2d }
+.hero[data-collection="mirror"]   { --ground: #091421 }
+.concept .v1-hero[data-collection] { --stage: var(--ground) }
+.concept .v2-hero[data-collection] {
+  --shade: var(--ground);
+  --wash: color-mix(in srgb, var(--ground) 88%, transparent);
+  --offset: 2vw;
+}
+.v1-about[data-collection] .photo.round { background-position: center 23% }
+.v1-about[data-collection] .capsule { background-position: center 36% }
+.v1-methods[data-collection] .method-image { background-position: center 25% }
+.v3-hero[data-collection] .photo.backdrop { background-position: center 22% }
+.concept .v2-events[data-collection] .tile-0 .tile-image { background-position: center top }
+.concept .v2-events[data-collection] .tile-2 .tile-image { background-position: center 30% }
+
+/* #1. A dark centre for the headline, with the participants at the edges. */
+.wordmark .site-header:is([data-collection="home"], [data-collection="workday"], [data-collection="friends"]) {
+  --veil: #18061d91;
+  background-size: auto, 100% clamp(100%, 33.333vw, 450%);
+}
+.v1-hero[data-study] { --stage: #23140f }
+.v1-hero[data-study="2"] { --stage: #280922 }
+.v1-hero[data-study="3"] { --stage: #061129 }
+.concept .v1-hero[data-study] .backdrop {
+  background:
+    radial-gradient(ellipse 43% 60% at 50% 30%, #05040caa, transparent),
+    linear-gradient(transparent min(43vw,57%), var(--stage) min(66vw,100%)),
+    var(--artwork) center top / 100% auto no-repeat var(--stage);
+}
+.v1-hero[data-study] .hero-type { text-shadow: 0 2px 20px #0006 }
+.v1-hero[data-study] .pill { text-shadow: none }
+/* Shade the copy while leaving natural light on the people either side. */
+@media (min-width: 761px) {
+  .v1-hero[data-workshop] .hero-type > p {
+    max-width: min(43vw, 44ch);
+    text-wrap: balance;
+  }
+  .concept .v1-hero[data-workshop] .backdrop {
+    background:
+      radial-gradient(ellipse 40% 55% at 50% 25%, #080909a8 0%, #09090888 51%, transparent 90%),
+      linear-gradient(transparent 35vw, var(--stage) 66vw),
+      var(--artwork) center top / 100% auto no-repeat var(--stage);
+  }
+}
+.wordmark .site-header[data-workshop] { --veil: #080909b3 }
+.wordmark .site-header:is([data-collection="voice"], [data-collection="roles"]) {
+  background-position: center, center 74%;
+}
+.agenda[data-study]::before {
+  content: "";
+  display: block;
+  aspect-ratio: 3.5;
+  background: var(--artwork) center 57% / cover;
+  border-radius: 10px;
+  margin-bottom: 20px;
+}
+.agenda[data-workshop]::before { background-position-y: 18% }
+.v1-about[data-study="1"] .capsule { background-position-y: 30% }
+.v1-about[data-study="1"] .round.photo { background-position-y: 12% }
+.v1-about[data-study="3"] .round:first-child { background-position-x: 82% }
+.v1-methods[data-study="1"] .method-image { background-position: top }
+.v1-methods[data-study="2"] .method-image::after {
+  content: "";
+  position: absolute;
+  width: 15%;
+  aspect-ratio: 1;
+  right: 5%;
+  bottom: 5%;
+  border-radius: 50%;
+  background: #fffaf1 url("encounter-blue.svg") center / 66% auto no-repeat;
+  transform: rotate(-12deg);
+}
+
+/* Keep the crossed arcs visible in the wordless Encounter series. */
+.wordmark .site-header[data-metaphor] {
+  --band: min(155%, 214px);
+  background: #100f13;
+}
+.wordmark .site-header[data-collection="between"] {
+  --band: min(340%, max(100%, 320px), 660px);
+}
+.site-header[data-metaphor] .head-inner { column-gap: clamp(10px, 7vw - 64px, 32px) }
+.site-header[data-metaphor] .mast-logo { order: -1 }
+.site-header[data-metaphor] .nav-shell { margin-left: 0 }
+.site-header[data-metaphor] .head-inner::before {
+  content: "";
+  flex: 1;
+  max-width: 214px;
+  margin-inline: auto;
+  height: 64px;
+  background:
+    linear-gradient(#100f13, transparent 16% 84%, #100f13),
+    var(--artwork) center / var(--band) auto no-repeat;
+  mask-image: linear-gradient(90deg, transparent, black 22% 78%, transparent);
+}
+.site-header[data-collection="between"] .head-inner::before { max-width: 660px }
+.v1-about[data-metaphor] .photo.round { background-size: 102% }
+.concept .v1-hero[data-metaphor] .backdrop {
+  background:
+    radial-gradient(ellipse 33vw 23vw at 50% 30vw, #04051888, transparent),
+    linear-gradient(transparent 54vw, var(--stage) 66vw),
+    var(--artwork) center top / 100% auto no-repeat var(--stage);
+}
+@media (min-width: 761px) {
+  .concept .v1-hero[data-metaphor] {
+    padding-top: 0;
+    align-content: start;
+    gap: 0;
+  }
+  .v1-hero[data-metaphor] .hero-type {
+    min-height: 61vw;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+  .v1-hero[data-metaphor] .hero-type > p {
+    max-width: min(43vw, 44ch);
+    text-wrap: balance;
+  }
+}
+@media (min-width: 761px) and (max-width: 1199px) {
+  .v1-hero[data-metaphor] h1 { font-size: 5.65vw }
+  .v1-hero[data-metaphor] .kicker { margin-bottom: .65vw }
+  .v1-hero[data-metaphor] .hero-type > p:not(.kicker) {
+    max-width: min(47vw, 44ch);
+    font-size: clamp(14px, 1.6vw, 17px);
+    line-height: 1.35;
+    margin-block: 1vw;
+  }
+  .v1-hero[data-metaphor] .pill { padding-block: .65em; margin-top: 0 }
+}
+@media (max-width: 980px) {
+  .site-header[data-metaphor] .head-inner { column-gap: 0 }
+  .site-header[data-metaphor] .head-inner::before { max-width: 140px; height: 42px }
+  .wordmark .site-header[data-metaphor] { --band: min(155%, 140px) }
+  .wordmark .site-header[data-collection="between"] { --band: min(340%, 350px) }
+  .site-header[data-collection="between"] .head-inner::before { max-width: 350px }
+}
+@media (max-width: 760px) {
+  .wordmark footer[data-metaphor] { padding-bottom: 60px }
+}
+@media (max-width: 389px) {
+  .wordmark footer[data-metaphor] { padding-bottom: 102px }
+  .site-header[data-metaphor] .mast-logo { font-size: 24px }
+}
+
+/* #2. Editorial backdrop, small group portraits and cropped event covers. */
+.v2-hero[data-study] {
+  --shade: #061213;
+  --wash: #061213bc;
+  --offset: 8vw;
+}
+.v2-hero[data-study="2"] {
+  --shade: #ffefd2;
+  --wash: #ffefd2e6;
+  --offset: 0px;
+  color: #151736;
+}
+.v2-hero[data-study="2"] .pill.light { background: #151736; color: white }
+.v2-hero[data-study="3"] { --shade: #050c20; --wash: #050c20c9; --offset: 12vw }
+.concept .v2-hero[data-study] .backdrop {
+  background:
+    linear-gradient(to top, #f7f9f8, transparent 13%),
+    linear-gradient(90deg, var(--shade) var(--offset), var(--wash) 39%, transparent 74%),
+    var(--artwork) left var(--offset) center / cover no-repeat var(--shade);
+}
+.v2-hero[data-study] .avatars .photo { background-position: center 20% }
+.v2-about[data-study] .kicker::after {
+  content: "";
+  display: block;
+  width: min(86%, 380px);
+  aspect-ratio: 1.78;
+  margin-top: 24px;
+  background: var(--artwork) center / cover;
+  border-radius: 12px;
+}
+.v2-paths[data-study] .path-grid article > span {
+  font-size: 0;
+  display: block;
+  aspect-ratio: 1.56;
+  margin-bottom: 26px;
+  background: var(--artwork) center / cover;
+  border-radius: 8px;
+}
+.v2-paths[data-study="1"] .path-grid article:first-child > span { background-position-y: 17% }
+.v2-paths[data-collection] .path-grid article:last-child > span {
+  display: grid;
+  place-items: center;
+  background: linear-gradient(#0d122135, #0d122135), var(--artwork) center / cover;
+}
+.v2-paths[data-collection] .path-grid article:last-child > span::after {
+  content: "AANZPA Journal";
+  font: 660 clamp(14px, 1.4vw, 22px)/1.1 Inter, sans-serif;
+  letter-spacing: -.05em;
+  color: white;
+  text-shadow: 0 2px 8px #08090c;
+  background: #101018b8;
+  padding: .5em .65em;
+}
+.v2-events[data-study] :is(.tile-0,.tile-2)>div:last-child {
+  background: linear-gradient(transparent, #090c10cf 28%, #090c10f5);
+  padding-top: 72px;
+}
+.v2-events[data-study] .tile-image { background-position: 43% top }
+.join-band[data-study] .print .photo { background-position: center top }
+.directory footer[data-study] {
+  background: linear-gradient(110deg, #080f15da, #080f15f2), var(--artwork) center / cover;
+}
+.directory footer[data-study] :is(.identity p, li a) { color: #e2e5e9 }
+
+/* #3. The tall poster and editorial crops remain within the original frames. */
+.v3-hero[data-study] .backdrop { background-position: center 24% }
+.v3-hero[data-study="2"] .backdrop { background-position: center top }
+.v3-hero[data-study="1"] .mini-square { background-position-x: 28% }
+.v3-about[data-study="2"] .portrait-large { background-position-x: 61% }
+.v3-events[data-study] .event-rail article {
+  --inset: clamp(20px,2.5vw,40px);
+  overflow: hidden;
+}
+.v3-events[data-study] .event-rail article::before {
+  content: "";
+  width: calc(100% + 2 * var(--inset));
+  margin: calc(-1 * var(--inset)) calc(-1 * var(--inset)) var(--inset);
+  aspect-ratio: 2;
+  flex: none;
+  background: var(--artwork) center 36% / cover;
+}
+.v3-events[data-study="1"] .event-rail article:first-child::before { background-position-y: 16% }
+.garden footer[data-study] {
+  background: linear-gradient(120deg, #e5f2dcf5, #e5f2dccf), var(--artwork) center / cover;
+}
+
+/* Each FAQ keeps its original accordion and uses the space below its heading. */
+.faq[data-study] .faq-intro::after {
+  content: "";
+  display: block;
+  margin-top: 30px;
+  max-width: 460px;
+  aspect-ratio: 1.6;
+  border-radius: 16px;
+  background: var(--artwork) center / cover;
+}
+.concept-1 .faq[data-study="2"] .faq-intro::after { aspect-ratio: 2 }
+.concept-2 .faq[data-study] .faq-intro::after {
+  max-width: 480px;
+  aspect-ratio: 2.65;
+  border-radius: 100px;
+  margin-inline: auto;
+}
+.concept-2 .faq[data-study="2"] .faq-intro::after { aspect-ratio: 2; border-radius: 24px }
+.concept-3 .faq[data-study="2"] .faq-intro::after { width: 56%; aspect-ratio: 1; border-radius: 50% }
+
+@media (max-width: 1040px) {
+  .concept .v2-hero[data-study] .backdrop {
+    background:
+      linear-gradient(90deg, var(--shade) var(--offset), var(--wash) 42%, transparent 85%),
+      var(--artwork) left var(--offset) center / cover no-repeat var(--shade);
+  }
+}
+@media (max-width: 760px) {
+  .concept .v1-hero[data-study] { padding-top: 48vw }
+  .concept .v1-hero[data-workshop] { padding-top: 55vw }
+  .concept .v1-hero[data-study] .backdrop {
+    background: linear-gradient(transparent 30vw, var(--stage) 59vw),
+                var(--artwork) center top / 100% auto no-repeat var(--stage);
+  }
+  .concept .v1-hero[data-metaphor] { padding-top: 65vw }
+  .concept .v1-hero[data-metaphor] .backdrop {
+    background: linear-gradient(transparent 55vw, var(--stage) 66vw),
+                var(--artwork) center top / 100% auto no-repeat var(--stage);
+  }
+  .concept .v2-hero[data-study] { padding-top: 58vw }
+  .concept .v2-hero[data-study] .backdrop {
+    background: linear-gradient(transparent 38vw, var(--shade) 66vw),
+                var(--artwork) center top / 100% auto no-repeat var(--shade);
+  }
+  .v2-about[data-study] .kicker::after { width: 100% }
+  .join-band[data-study] .print { width: 20%; padding: 4px 4px 14px; bottom: 2% }
+  .join-band[data-study] .left-print { left: -5% }
+  .join-band[data-study] .right-print { right: -5% }
+  .concept .v3-hero[data-study] .v3-photo { aspect-ratio: 1.02 }
+  .concept .v3-hero[data-study="2"] .v3-photo { aspect-ratio: .76 }
+  .concept .v3-hero[data-study="3"] .v3-photo { aspect-ratio: .78 }
+  .concept .v3-hero[data-collection] .v3-photo { aspect-ratio: .77 }
+  .concept-2 .faq[data-study] .faq-intro::after { border-radius: 14px }
+}
+
+/* Size the photos from the width so opening the calendar never zooms the faces. */
+.concept .v1-hero[data-film] { --stage: #081e21 }
+.concept .v1-hero[data-film] .backdrop {
+  background:
+    radial-gradient(ellipse 40% 32vw at 50% min(31vw, 530px), #041116a8 10%, #04111670 56%, transparent),
+    linear-gradient(transparent 52vw, var(--stage) 66vw),
+    var(--artwork) center top / 100% auto no-repeat var(--stage);
+}
+/* Keep the profile edges clear of the copy in the two-person close-up. */
+.concept .v1-hero[data-film="3"] .backdrop { background-size: auto, auto, 108% auto }
+@media (max-width: 760px) {
+  .concept .v1-hero[data-film] .backdrop {
+    background:
+      linear-gradient(transparent 36vw, var(--stage) 66vw),
+      var(--artwork) center top / 100% auto no-repeat var(--stage);
+  }
+}
+
+/* Homepage 1 uses individually framed Studio photos outside the hero. */
+.art-picker.studio-active .art-style output { white-space:nowrap; left:0; right:0 }
+.art-picker.no-hero-library:not(.studio-active) .library-toggle { display:none }
+.wordmark .agenda[data-study="studio"]::before { display:none }
+.agenda-photo { aspect-ratio:3.5; border-radius:10px; margin-bottom:20px }
+.wordmark .concept .agenda-photo,
+.wordmark .concept [data-study="studio"] .photo,
+.wordmark #join .j-art { background:var(--studio-photo, #292c24) }
+.wordmark .shape-strip .photo { cursor:pointer }
+.studio-blend { position:relative; overflow:clip }
+.studio-blend::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--studio-layer);
+  mask-image:var(--studio-mask);
+  mask-composite:intersect;
+  pointer-events:none;
+}

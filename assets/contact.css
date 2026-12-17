@@ -1,0 +1,32 @@
+#contact {
+  --ink:#27152a;--paper:#fffaf1;--accent:var(--ink);--on:white;
+  --line:color-mix(in srgb,currentColor 38%,transparent);
+  color:var(--ink);background:var(--paper);padding:var(--section-space) max(5vw,(100vw - 1360px)/2);
+  position:relative;isolation:isolate;overflow:clip;overflow-anchor:none
+}
+.contact-layout {display:grid;grid-template-columns: .85fr 1.15fr;gap:7vw;align-items:start}
+.contact-intro h2 {font-size:clamp(58px,7.8vw,118px);line-height:.96;letter-spacing:-.075em}
+.contact-intro a {display:inline-block;margin-top:24px;font-weight:530;text-decoration:underline;text-underline-offset:.26em}
+#contact form {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px;min-width:0}
+#contact form>* {grid-column:1/-1}
+#contact form>:where(label:nth-of-type(-n+2)) {grid-column:auto}
+#contact label {display:block;margin:0;font:600 15px/1.4 Inter,sans-serif}
+#contact .required-mark {color:#f47220;font-weight:750}
+#contact :is(input,textarea) {
+  display:block;width:100%;margin-top:9px;border-radius:0;border:none;border-bottom:1px solid var(--line);
+  font:400 16px/1.45 Inter,sans-serif;color:inherit;background:transparent;padding:10px 0;resize:vertical
+}
+#contact textarea {min-height:100px}
+#contact :is(input,textarea):focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.contact-send {display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin-top:6px}
+.contact-send button {display:flex;align-items:center;gap:24px;background:var(--accent);color:var(--on);font-weight:600;padding:15px 23px;transition:transform .2s}
+.contact-send button:hover {transform:translateY(-2px);text-decoration:underline;text-underline-offset:4px}
+.contact-send button:focus-visible {outline:3px solid var(--ink);outline-offset:4px}
+#contact h2 {max-width:5ch}
+@media(max-width:850px){
+ #contact .contact-layout {display:flex;flex-direction:column;gap:34px;align-items:stretch}
+}
+@media(max-width:560px){
+ #contact form>label:nth-of-type(n) {grid-column:1/-1}
+ #contact .contact-send button {justify-content:center;width:100%;gap:12px;padding-inline:12px}
+}

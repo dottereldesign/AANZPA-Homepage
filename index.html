@@ -1,0 +1,704 @@
+<!doctype html>
+<html lang="en-NZ" data-theme="arc">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Homepage #1 | AANZPA</title>
+  <script>
+    if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
+      document.documentElement.classList.add("logo-opening");
+      // Leave the page usable even if the intro script fails to load.
+      window.logoFallback = setTimeout(() => document.documentElement.classList.remove("logo-opening"), 10000);
+    }
+  </script>
+  <link rel="stylesheet" href="assets/inter.css">
+  <link rel="stylesheet" href="assets/homepage-footers.css">
+  <link rel="stylesheet" href="assets/homepage-headers.css">
+  <script src="assets/homepage-headers.js" defer></script>
+  <link rel="stylesheet" href="assets/header-intro.css">
+  <link rel="stylesheet" href="assets/homepage-layouts.css">
+  <link rel="stylesheet" href="assets/page-switcher.css">
+  <script src="assets/page-switcher.js" defer></script>
+  <link rel="stylesheet" href="assets/section-art.css">
+  <link rel="stylesheet" href="assets/encounter-hero.css">
+  <link rel="stylesheet" href="assets/join.css">
+  <link rel="stylesheet" href="assets/regions.css">
+  <link rel="stylesheet" href="assets/events-grid.css">
+  <script src="assets/events-slider.js" defer></script>
+  <script src="assets/regions.js" defer></script>
+  <link rel="stylesheet" href="assets/contact.css">
+  <script src="assets/contact.js" defer></script>
+  <script src="assets/studio-photos.js" defer></script>
+  <link rel="stylesheet" href="assets/photo-framing.css">
+  <script src="assets/photo-framing.js" defer></script>
+  <script src="assets/section-art.js" defer></script>
+  <script src="assets/header-intro.js" defer></script>
+  <link rel="stylesheet" href="assets/homepage-palette.css">
+  <link rel="stylesheet" href="assets/dropdowns.css">
+  <script src="assets/dropdowns.js" defer></script>
+  <link rel="stylesheet" href="assets/about-intro.css">
+  <link rel="stylesheet" href="assets/method-icons.css">
+  <link rel="stylesheet" href="assets/fonts/pairings.css">
+  <script src="assets/method-icons.js" defer></script>
+  <script>
+    const paletteKey = 'aanzpa.standalone.theme';
+    const radiusKey = 'aanzpa.standalone.radius';
+    const fontKey = 'aanzpa.standalone.fonts.v2';
+    try {
+      const fonts = localStorage.getItem(fontKey);
+      if (/^[12357]$/.test(fonts)) document.documentElement.dataset.fonts = fonts;
+      if (localStorage.getItem(radiusKey) === 'straight') document.documentElement.classList.add('straight-corners');
+      const saved = localStorage.getItem(paletteKey);
+      if (saved === 'original') delete document.documentElement.dataset.theme;
+      else if (['sunset', 'forest', 'arc'].includes(saved)) document.documentElement.dataset.theme = saved;
+    } catch {}
+  </script>
+</head>
+<body class="wordmark">
+  <header class="site-header"></header>
+  <button type="button" class="glow-switch" role="switch" aria-checked="true" title="Toggle glow and replay the logo" hidden>
+    Glow <span aria-hidden="true"></span>
+  </button>
+  <main class="concept concept-1">
+   <section class="v1-hero hero" data-study="2">
+    <div aria-hidden="true" class="hero-window">
+    <div class="photo backdrop">
+     <svg class="encounter-scene" viewBox="0 0 1536 1024" width="1536" height="1024" focusable="false">
+      <defs>
+       <!-- Keep the original print texture in all three moving pieces. -->
+       <image id="encounter-print" href="assets/studies/threshold.webp" width="1536" height="1024"/>
+       <clipPath id="left-profile">
+        <path d="M0 0H270L293 49Q343 138 298 177Q279 194 305 227L334 266
+          C368 323 423 366 399 410S323 424 320 447Q315 470 322 512Q320 533 296 541
+          Q316 568 303 589Q280 615 297 639C328 715 282 759 234 754
+          C123 751 100 795 64 869Q23 962 5 1024H0Z"/>
+       </clipPath>
+       <clipPath id="right-profile">
+        <path d="M1536 0H1260Q1248 106 1315 183L1321 234Q1322 253 1303 270L1260 302
+          C1203 356 1138 378 1146 418C1148 457 1182 462 1206 480
+          Q1208 503 1183 542Q1184 569 1201 582Q1171 600 1180 627
+          Q1196 662 1177 686C1135 737 1144 808 1217 818
+          C1355 836 1430 830 1486 1024H1536Z"/>
+       </clipPath>
+       <clipPath id="arch-ends">
+        <path d="M280 190L360 302H1190L1224 329L1330 250V0H340Z"/>
+       </clipPath>
+       <mask id="arch-reveal" maskUnits="userSpaceOnUse" x="0" y="0" width="1536" height="360">
+        <path class="arch-stroke" pathLength="1" stroke="white" fill="none" stroke-width="86"
+          d="M280 283C370 191 460 128 540 95S705 41 790 41C871 41 950 54 1020 88
+             C1090 122 1149 155 1200 201.5C1240 237 1280 277 1330 345"/>
+       </mask>
+      </defs>
+      <g clip-path="url(#arch-ends)" mask="url(#arch-reveal)"><use href="#encounter-print"/></g>
+     </svg>
+     <svg class="portrait profile-left" viewBox="0 0 480 1024" focusable="false">
+      <g clip-path="url(#left-profile)"><use href="#encounter-print"/></g>
+     </svg>
+     <svg class="portrait profile-right" viewBox="1056 0 480 1024" focusable="false">
+      <g clip-path="url(#right-profile)"><use href="#encounter-print"/></g>
+     </svg>
+    </div>
+    </div>
+    <div class="hero-type">
+     <img class="hero-symbol" src="assets/encounter-blue.svg" width="560" height="306" alt="">
+     <h1>AANZPA</h1>
+     <p class="kicker">
+      <strong>Australian and Aotearoa New&nbsp;Zealand Psychodrama Association</strong>
+     </p>
+     <p>
+      Explore a moment from your life. Step into another role. Discover what you might do differently.
+     </p>
+     <div class="hero-actions">
+      <a class="pill light" href="https://aanzpa.org/membership-join/">Join us <span class="link-arrow" aria-hidden="true"></span></a>
+      <a class="pill outline" href="#whats-on">What’s On <span class="link-arrow down" aria-hidden="true"></span></a>
+     </div>
+    </div>
+    <div class="agenda-wrap">
+    <section class="agenda">
+     <div class="agenda-photo" aria-hidden="true"></div>
+     <div class="agenda-title">
+      <h2>
+       What’s on
+      </h2>
+      <a class="text-link" href="https://aanzpa.org/events/">
+       Calendar
+       <span class="link-arrow" aria-hidden="true"></span>
+      </a>
+     </div>
+     <ul>
+      <li><a class="agenda-event" href="https://aanzpa.org/event/introduction-to-psychodrama-2027/">
+       <b>
+        30–31 Jan
+       </b>
+       <span>
+        Introduction to Psychodrama 2027
+       </span>
+      </a></li>
+      <li><a class="agenda-event" href="https://aanzpa.org/event/northern-psychodrama-open-nights-2027/">
+       <b>
+        18 Feb
+       </b>
+       <span>
+        Northern Psychodrama Open Night
+       </span>
+      </a></li>
+      <li><a class="agenda-event" href="https://aanzpa.org/event/psychodrama-workshop-craigieburn-forest-park/">
+       <b>
+        15–18 Apr
+       </b>
+       <span>
+        Psychodrama Workshop Craigieburn Forest Park
+       </span>
+      </a></li>
+     </ul>
+     <details class="calendar">
+      <summary>
+       All eight dates in 2027
+      </summary>
+      <ol>
+       <li><a class="agenda-event" href="https://aanzpa.org/event/introduction-to-psychodrama-2027/">
+        <b>
+         30–31 Jan
+        </b>
+        <div>
+         <strong>
+          Introduction to Psychodrama 2027
+         </strong>
+         <small>
+          Kea Rua Room, Climate Change Campus, Ōtautahi Christchurch
+         </small>
+        </div>
+       </a></li>
+       <li><a class="agenda-event" href="https://aanzpa.org/event/northern-psychodrama-open-nights-2027/">
+        <b>
+         18 Feb
+        </b>
+        <div>
+         <strong>
+          Northern Psychodrama Open Night
+         </strong>
+         <small>
+          Point Chevalier Homestead
+         </small>
+        </div>
+       </a></li>
+       <li><a class="agenda-event" href="https://aanzpa.org/event/northern-psychodrama-open-night/">
+        <b>
+         18 Mar
+        </b>
+        <div>
+         <strong>
+          Northern Psychodrama Open Night
+         </strong>
+         <small>
+          Point Chevalier Homestead
+         </small>
+        </div>
+       </a></li>
+       <li><a class="agenda-event" href="https://aanzpa.org/event/psychodrama-workshop-craigieburn-forest-park/">
+        <b>
+         15–18 Apr
+        </b>
+        <div>
+         <strong>
+          Psychodrama Workshop Craigieburn Forest Park
+         </strong>
+         <small>
+          Craigieburn Environmental Centre
+         </small>
+        </div>
+       </a></li>
+       <li><a class="agenda-event" href="https://aanzpa.org/event/northern-psychodrama-open-night-2/">
+        <b>
+         15 Apr
+        </b>
+        <div>
+         <strong>
+          Northern Psychodrama Open Night
+         </strong>
+         <small>
+          Point Chevalier Homestead
+         </small>
+        </div>
+       </a></li>
+       <li><a class="agenda-event" href="https://aanzpa.org/event/northern-psychodrama-open-night-3/">
+        <b>
+         20 May
+        </b>
+        <div>
+         <strong>
+          Northern Psychodrama Open Night
+         </strong>
+         <small>
+          Point Chevalier Homestead
+         </small>
+        </div>
+       </a></li>
+       <li><a class="agenda-event" href="https://aanzpa.org/event/northern-psychodrama-open-night-4/">
+        <b>
+         17 Jun
+        </b>
+        <div>
+         <strong>
+          Northern Psychodrama Open Night
+         </strong>
+         <small>
+          Point Chevalier Homestead
+         </small>
+        </div>
+       </a></li>
+       <li><a class="agenda-event" href="https://aanzpa.org/event/northern-psychodrama-open-night-5/">
+        <b>
+         15 Jul
+        </b>
+        <div>
+         <strong>
+          Northern Psychodrama Open Night
+         </strong>
+         <small>
+          Point Chevalier Homestead
+         </small>
+        </div>
+       </a></li>
+      </ol>
+      <a class="text-link" href="https://aanzpa.org/events/">
+       Open the events calendar
+       <span class="link-arrow" aria-hidden="true"></span>
+      </a>
+     </details>
+    </section>
+    </div>
+   </section>
+   <section id="about" class="v1-about section">
+    <div class="statement">
+     <p class="kicker">Welcome to AANZPA</p>
+     <h2>
+      <span class="purpose-start"><span class="purpose-lead">The purpose of AANZPA is to promote spontaneity</span> in the members of the Association</span>
+      <span class="purpose-end">and through them <span class="purpose-tail">the spontaneity, creativity of other people.</span></span>
+     </h2>
+    </div>
+    <div class="shape-strip">
+     <div aria-hidden="true" class="photo round">
+     </div>
+     <div aria-hidden="true" class="photo capsule">
+     </div>
+     <div class="round mark-disc">
+      <img alt="" class="mark" src="assets/encounter-blue.svg"/>
+     </div>
+     <div aria-hidden="true" class="photo round">
+     </div>
+    </div>
+   </section>
+   <section id="methods" class="v1-methods section">
+    <h2>
+     Four ways to explore
+     <br/>
+     life through action.
+    </h2>
+    <div class="methods">
+     <article class="method method-0" data-method="psychodrama">
+      <span aria-hidden="true" class="method-icon">
+       ◐
+      </span>
+      <h3>
+       Psychodrama
+      </h3>
+      <p>
+       Psychodrama is a profound way to look at life in all its complexity and chaos.
+      </p>
+      <a class="text-link" href="https://aanzpa.org/about-psychodrama/psychodrama/">
+       Explore psychodrama
+       <span class="link-arrow" aria-hidden="true"></span>
+      </a>
+     </article>
+     <article class="method method-1" data-method="sociodrama">
+      <span aria-hidden="true" class="method-icon">
+       ◎
+      </span>
+      <h3>
+       Sociodrama
+      </h3>
+      <p>
+       Sociodrama is the application of the methods to address social and group issues.
+      </p>
+      <a class="text-link" href="https://aanzpa.org/about-psychodrama/sociodrama/">
+       Explore sociodrama
+       <span class="link-arrow" aria-hidden="true"></span>
+      </a>
+     </article>
+     <article class="method method-2" data-method="sociometry">
+      <span aria-hidden="true" class="method-icon">
+       ◌
+      </span>
+      <h3>
+       Sociometry
+      </h3>
+      <p>
+       Sociometry is a methodology for stimulating, exploring and measuring interpersonal relations.
+      </p>
+      <a class="text-link" href="https://aanzpa.org/about-psychodrama/sociometry/">
+       Explore sociometry
+       <span class="link-arrow" aria-hidden="true"></span>
+      </a>
+     </article>
+     <article class="method method-3" data-method="role">
+      <span aria-hidden="true" class="method-icon">
+       ◒
+      </span>
+      <h3>
+       Role Training
+      </h3>
+      <p>
+       Role Training applies the principles of role theory to bring about the development of human functioning.
+      </p>
+      <a class="text-link" href="https://aanzpa.org/about-psychodrama/role-training/">
+       Explore role training
+       <span class="link-arrow" aria-hidden="true"></span>
+      </a>
+     </article>
+     <div aria-hidden="true" class="photo method-image">
+     </div>
+    </div>
+   </section>
+   <section id="regions" aria-labelledby="regions-heading">
+    <div class="city-head">
+     <h2 id="regions-heading">Regions</h2>
+     <p class="regions-intro">Regions are established to further the life of AANZPA and its members in each geographical area of Australia and Aotearoa New Zealand.</p>
+    </div>
+    <div class="finder-choices">
+     <button data-find="practitioner">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="26" cy="24" r="11"/><path d="M6 55a20 20 0 0 1 36-12"/><circle cx="44" cy="42" r="10"/><path d="m51 49 9 9"/></svg>
+      <span>Find a Practitioner</span><span class="link-arrow" aria-hidden="true"></span>
+     </button>
+     <button data-find="regions">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M19 15 5 21v36l17-7 20 7 17-7V14l-11 5M22 34v16m20-16v23"/><path d="M45 18c0 10-13 21-13 21S19 28 19 18a13 13 0 1 1 26 0Z"/><circle cx="32" cy="18" r="4"/></svg>
+      <span>Find Regional Contacts</span><span class="link-arrow" aria-hidden="true"></span>
+     </button>
+    </div>
+    <div class="city-head location-head" inert>
+     <h2 id="location-heading">Choose your location</h2>
+    </div>
+    <div class="city-panels" inert></div>
+   </section>
+   <section id="whats-on" class="section" aria-labelledby="events-heading">
+    <div class="events-top">
+     <div class="events-heading">
+      <h2 id="events-heading">What’s On</h2>
+      <p class="regions-intro">Psychodrama in action.</p>
+     </div>
+     <div class="events-links">
+      <a href="https://aanzpa.org/events/">All events <span class="link-arrow" aria-hidden="true"></span></a>
+      <a href="https://aanzpa.org/past-events/">Past events <span class="link-arrow" aria-hidden="true"></span></a>
+      <a class="pill" href="webcal://aanzpa.org/?post_type=tribe_events&amp;ical=1&amp;eventDisplay=list">
+       <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-9 3v5m-2.5-2.5h5"/></svg>
+       Subscribe to calendar
+      </a>
+     </div>
+    </div>
+    <div class="events-grid" id="events-track" tabindex="0" role="region" aria-label="Upcoming events">
+     <a class="event-tile" href="https://aanzpa.org/event/introduction-to-psychodrama-2027/">
+      <div class="event-cover">
+       <img loading="lazy" src="assets/events-2027/intro.webp" alt="">
+       <span class="event-date"><b>30–31</b> <span>January</span> <small>2027</small></span>
+      </div>
+      <h3>Introduction to Psychodrama 2027</h3>
+      <p>Kea Rua Room, Climate Change Campus, 180 Avonside Drive, Avonside, Ōtautahi Christchurch</p>
+      <span class="event-more">More info <span class="link-arrow" aria-hidden="true"></span></span>
+     </a>
+     <a class="event-tile" href="https://aanzpa.org/event/northern-psychodrama-open-nights-2027/">
+      <div class="event-cover">
+       <img loading="lazy" src="assets/events-2027/northern.webp" alt="">
+       <span class="event-date"><b>18</b> <span>February</span> <small>2027</small></span>
+      </div>
+      <h3>Northern Psychodrama Open Night</h3>
+      <p>Point Chevalier Homestead</p>
+      <span class="event-more">More info <span class="link-arrow" aria-hidden="true"></span></span>
+     </a>
+     <a class="event-tile" href="https://aanzpa.org/event/northern-psychodrama-open-night/">
+      <div class="event-cover">
+       <img loading="lazy" src="assets/events-2027/northern.webp" alt="">
+       <span class="event-date"><b>18</b> <span>March</span> <small>2027</small></span>
+      </div>
+      <h3>Northern Psychodrama Open Night</h3>
+      <p>Point Chevalier Homestead</p>
+      <span class="event-more">More info <span class="link-arrow" aria-hidden="true"></span></span>
+     </a>
+     <a class="event-tile" href="https://aanzpa.org/event/psychodrama-workshop-craigieburn-forest-park/">
+      <div class="event-cover">
+       <img loading="lazy" src="assets/events-2027/forest.webp" alt="">
+       <span class="event-date"><b>15–18</b> <span>April</span> <small>2027</small></span>
+      </div>
+      <h3>Psychodrama Workshop Craigieburn Forest Park</h3>
+      <p>Craigieburn Environmental Centre</p>
+      <span class="event-more">More info <span class="link-arrow" aria-hidden="true"></span></span>
+     </a>
+     <a class="event-tile" href="https://aanzpa.org/event/northern-psychodrama-open-night-2/">
+      <div class="event-cover">
+       <img loading="lazy" src="assets/events-2027/northern.webp" alt="">
+       <span class="event-date"><b>15</b> <span>April</span> <small>2027</small></span>
+      </div>
+      <h3>Northern Psychodrama Open Night</h3>
+      <p>Point Chevalier Homestead</p>
+      <span class="event-more">More info <span class="link-arrow" aria-hidden="true"></span></span>
+     </a>
+     <a class="event-tile" href="https://aanzpa.org/event/northern-psychodrama-open-night-3/">
+      <div class="event-cover">
+       <img loading="lazy" src="assets/events-2027/northern.webp" alt="">
+       <span class="event-date"><b>20</b> <span>May</span> <small>2027</small></span>
+      </div>
+      <h3>Northern Psychodrama Open Night</h3>
+      <p>Point Chevalier Homestead</p>
+      <span class="event-more">More info <span class="link-arrow" aria-hidden="true"></span></span>
+     </a>
+     <a class="event-tile" href="https://aanzpa.org/event/northern-psychodrama-open-night-4/">
+      <div class="event-cover">
+       <img loading="lazy" src="assets/events-2027/northern.webp" alt="">
+       <span class="event-date"><b>17</b> <span>June</span> <small>2027</small></span>
+      </div>
+      <h3>Northern Psychodrama Open Night</h3>
+      <p>Point Chevalier Homestead</p>
+      <span class="event-more">More info <span class="link-arrow" aria-hidden="true"></span></span>
+     </a>
+     <a class="event-tile" href="https://aanzpa.org/event/northern-psychodrama-open-night-5/">
+      <div class="event-cover">
+       <img loading="lazy" src="assets/events-2027/northern.webp" alt="">
+       <span class="event-date"><b>15</b> <span>July</span> <small>2027</small></span>
+      </div>
+      <h3>Northern Psychodrama Open Night</h3>
+      <p>Point Chevalier Homestead</p>
+      <span class="event-more">More info <span class="link-arrow" aria-hidden="true"></span></span>
+     </a>
+    </div>
+    <div class="events-controls" role="group" aria-label="Event navigation" hidden>
+     <button type="button" aria-label="Previous event" aria-controls="events-track">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12H4m7-7-7 7 7 7"/></svg>
+     </button>
+     <button type="button" aria-label="Next event" aria-controls="events-track">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7"/></svg>
+     </button>
+    </div>
+   </section>
+   <section id="research" aria-labelledby="research-heading">
+    <h2 id="research-heading">
+     <a href="https://aanzpa.org/about/research/">
+      <svg viewBox="0 0 80 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+       <path d="M40 56Q28 45 3 50V12Q25 8 40 23Q55 8 77 12V50Q52 45 40 56Z"/>
+       <path d="M40 56Q32 41 12 39V4Q31 7 40 23V56Q48 41 68 39V4Q49 7 40 23"/>
+       <path d="M40 56Q36 37 22 31V8M40 56Q44 37 58 31V8"/>
+      </svg>
+      Research
+     </a>
+    </h2>
+    <p>The purpose of AANZPA is to promote spontaneity in the Members of the Association and through them the spontaneity, creativity.</p>
+    <a class="pill" href="https://aanzpa.org/about/research/">Our Research <span class="link-arrow" aria-hidden="true"></span></a>
+   </section>
+   <section id="join" aria-label="Join AANZPA">
+    <div class="j-design">
+     <h2>Join <span class="j-art" aria-hidden="true"></span> AANZPA</h2>
+     <div class="j-row">
+      <p>Get information about joining AANZPA</p>
+      <a href="https://aanzpa.org/membership-join/">Apply <span class="link-arrow" aria-hidden="true"></span></a>
+     </div>
+    </div>
+   </section>
+   <section id="contact" aria-labelledby="contact-heading">
+    <div class="contact-layout">
+     <div class="contact-intro">
+      <h2 id="contact-heading">Get in touch</h2>
+      <a href="mailto:admin@aanzpa.org">admin@aanzpa.org</a>
+     </div>
+     <form action="mailto:admin@aanzpa.org" method="post" enctype="text/plain">
+      <label>First name <span class="required-mark" aria-hidden="true">*</span><input name="first" autocomplete="given-name" required></label>
+      <label>Last name <span class="required-mark" aria-hidden="true">*</span><input name="last" autocomplete="family-name" required></label>
+      <label>Email <span class="required-mark" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required></label>
+      <label>Question <span class="required-mark" aria-hidden="true">*</span><textarea name="question" rows="4" required></textarea></label>
+      <div class="contact-send">
+       <button type="submit">Contact AANZPA <span class="link-arrow" aria-hidden="true"></span></button>
+      </div>
+     </form>
+    </div>
+   </section>
+  </main>
+  <template id="homepage-themes">
+    <div class="font-options" role="group" aria-label="Font pairing">
+      <label for="font-pair">Fonts · Heading / Body</label>
+      <div class="font-controls">
+        <button type="button" aria-label="Previous font pairing">←</button>
+        <div class="font-index"><span aria-hidden="true"></span><select id="font-pair">
+          <option value="1">01 · Inter / Inter</option>
+          <option value="2">02 · Manrope / Inter</option>
+          <option value="3">03 · Poppins / Open Sans</option>
+          <option value="5">04 · Montserrat / Lato</option>
+          <option value="7">05 · Plus Jakarta Sans / Nunito Sans</option>
+        </select></div>
+        <button type="button" aria-label="Next font pairing">→</button>
+      </div>
+      <output for="font-pair"><span></span><small></small></output>
+    </div>
+    <div class="palette-options" role="group" aria-label="Homepage colour theme">
+      <button class="palette-button" type="button" data-palette="original">Original</button>
+      <button class="palette-button" type="button" data-palette="sunset"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Sunset</button>
+      <button class="palette-button" type="button" data-palette="forest"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Forest</button>
+      <button class="palette-button" type="button" data-palette="arc"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Arc</button>
+    </div>
+  </template>
+  <footer><div class="wrap">
+    <div class="columns">      <nav aria-label="Association">
+        <h2>Association</h2>
+        <ul>
+          <li><a href="https://aanzpa.org/about/">About AANZPA</a></li>
+          <li><a href="https://aanzpa.org/about/objects/">Objects</a></li>
+          <li><a href="https://aanzpa.org/about/executive/">Executive</a></li>
+          <li><a href="https://aanzpa.org/about/board-of-examiners/">Board of Examiners</a></li>
+          <li><a href="https://aanzpa.org/about/ethics/">Ethics</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Psychodrama">
+        <h2>Psychodrama</h2>
+        <ul>
+          <li><a href="https://aanzpa.org/about-psychodrama/psychodrama/">Psychodrama</a></li>
+          <li><a href="https://aanzpa.org/about-psychodrama/sociodrama/">Sociodrama</a></li>
+          <li><a href="https://aanzpa.org/about-psychodrama/sociometry/">Sociometry</a></li>
+          <li><a href="https://aanzpa.org/about-psychodrama/role-training/">Role Training</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Community">
+        <h2>Community</h2>
+        <ul>
+          <li><a href="https://aanzpa.org/about/regions/">Regions</a></li>
+          <li><a href="https://aanzpa.org/about/communbity-network/">Community Network</a></li>
+          <li><a href="https://aanzpa.org/about/ohomairaki/">Ohomairaki</a></li>
+          <li><a href="https://aanzpa.org/about/membership/">Membership</a></li><li><a class="join" href="https://aanzpa.org/membership-join/">Join AANZPA <span class="link-arrow" aria-hidden="true"></span></a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Learning">
+        <h2>Learning</h2>
+        <ul>
+          <li><a href="https://aanzpa.org/training/">Training</a></li>
+          <li><a href="https://aanzpa.org/about/research/">Research</a></li>
+          <li><a href="https://aanzpa.org/publications/">Publications</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="What’s on">
+        <h2>What’s on</h2>
+        <ul>
+          <li><a href="https://aanzpa.org/events/">Events calendar</a></li>
+          <li><a href="https://aanzpa.org/events/list/?eventDisplay=past">Past events</a></li>
+          <li><a href="https://aanzpa.org/aanzpa-conferences/">Conferences</a></li>
+        </ul>
+      </nav></div><div class="base"><a href="https://aanzpa.org/contact/">Contact AANZPA</a><small>© 2026 AANZPA Inc. All rights reserved.</small><a href="https://aanzpa.org/wp-login.php">Member login</a></div>
+    <div class="wordmark-options" role="group" aria-label="AANZPA lettering colour"><span>Lettering colour</span></div>
+    <div class="giant" aria-hidden="true">AANZPA</div>
+  </div></footer>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menu = document.querySelector('#switcher-pages');
+      if (menu) {
+        const radius = document.createElement('button');
+        radius.type = 'button';
+        radius.className = 'preview-switch';
+        radius.setAttribute('role', 'switch');
+        radius.setAttribute('aria-label', 'Border Radius');
+        radius.innerHTML = '<span><small>Border Radius</small><span></span></span><i aria-hidden="true"></i>';
+        const root = document.documentElement;
+        function updateRadius() {
+          const straight = root.classList.contains('straight-corners');
+          radius.setAttribute('aria-checked', String(!straight));
+          radius.querySelector('span span').textContent = straight ? 'Straight' : 'Rounded';
+        }
+        radius.addEventListener('click', () => {
+          const straight = root.classList.toggle('straight-corners');
+          updateRadius();
+          try { localStorage.setItem(radiusKey, straight ? 'straight' : 'rounded'); } catch {}
+        });
+        updateRadius();
+        menu.append(radius, document.querySelector('#homepage-themes').content);
+        const fonts = menu.querySelector('#font-pair');
+        const sample = menu.querySelector('.font-options output');
+        const [prev, next] = menu.querySelectorAll('.font-controls button');
+        function applyFonts(save) {
+          root.dataset.fonts = fonts.value;
+          fonts.previousElementSibling.textContent = String(fonts.selectedIndex + 1).padStart(2, '0') + ' / ' + fonts.length;
+          const [heading, body] = fonts.selectedOptions[0].text.split(' · ')[1].split(' / ');
+          sample.firstElementChild.textContent = heading;
+          sample.lastElementChild.textContent = body;
+          if (save) {
+            try { localStorage.setItem(fontKey, fonts.value); } catch {}
+          }
+        }
+        function stepFonts(direction) {
+          fonts.selectedIndex = (fonts.selectedIndex + direction + fonts.length) % fonts.length;
+          applyFonts(true);
+        }
+        fonts.value = root.dataset.fonts || '1';
+        applyFonts(false);
+        fonts.onchange = () => applyFonts(true);
+        prev.onclick = () => stepFonts(-1);
+        next.onclick = () => stepFonts(1);
+      }
+
+      const paletteButtons = document.querySelectorAll('.palette-button');
+      const colours = {
+        original: {Stone:'#777872', Lime:'#cdf781', Cream:'#fffaf1', Lavender:'#ba97d1', White:'#fff'},
+        sunset: {Sky:'var(--sky)', Gold:'var(--sun)', Peach:'var(--peach)', Apricot:'#ffb290', White:'var(--white)'},
+        forest: {Cream:'var(--peach)', Orange:'var(--flame)', Gold:'var(--sun)', Sage:'#adc39b', White:'var(--white)'},
+        arc: {Turquoise:'var(--sky)', Violet:'var(--flame)', Tangerine:'var(--sun)', Mint:'#acf0e8', White:'var(--white)'}
+      };
+      const swatches = document.querySelector('.wordmark-options');
+      const lettering = document.querySelector('footer .giant');
+      const buttons = Array.from({length:5}, () => {
+        const button = document.createElement('button');
+        button.type = 'button';
+        swatches.append(button);
+        return button;
+      });
+      function updateLettering(theme) {
+        const choices = Object.entries(colours[theme]);
+        const key = paletteKey + '.lettering.' + theme;
+        let saved;
+        try { saved = localStorage.getItem(key); } catch {}
+        function choose(index) {
+          lettering.style.setProperty('--wordmark-colour', choices[index][1]);
+          buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
+        }
+        buttons.forEach((button,i) => {
+          const [name, value] = choices[i];
+          button.title = name;
+          button.setAttribute('aria-label', name);
+          button.style.setProperty('--swatch',value);
+          button.onclick = () => {
+            choose(i);
+            try { localStorage.setItem(key,name); } catch {}
+          };
+        });
+        choose(Math.max(0,choices.findIndex(([name]) => name === saved)));
+      }
+      swatches.addEventListener('keydown', event => {
+        if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
+        event.preventDefault();
+        const step = event.key === 'ArrowRight' ? 1 : -1;
+        const button = buttons[(buttons.indexOf(event.target) + step + buttons.length) % buttons.length];
+        button.focus({preventScroll:true});
+        button.click();
+      });
+      function showSelectedPalette() {
+        const theme = document.documentElement.dataset.theme || 'original';
+        updateLettering(theme);
+        for (const button of paletteButtons) {
+          button.setAttribute('aria-pressed', button.dataset.palette === theme);
+        }
+      }
+      showSelectedPalette();
+      for (const button of paletteButtons) {
+        button.addEventListener('click', () => {
+          const theme = button.dataset.palette;
+          if (theme === 'original') delete document.documentElement.dataset.theme;
+          else document.documentElement.dataset.theme = theme;
+          showSelectedPalette();
+          try { localStorage.setItem(paletteKey, theme); } catch {}
+        });
+      }
+    });
+  </script>
+</body>
+</html>

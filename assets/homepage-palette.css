@@ -1,0 +1,175 @@
+html[data-theme="sunset"], [data-palette="sunset"] {
+  --flame: #ff4101;
+  --wine: #a82e38;
+  --sky: #90e2ff;
+  --sun: #ffc60f;
+  --peach: #feecde;
+  --white: #fff;
+  --dark: #211619;
+}
+html[data-theme="forest"], [data-palette="forest"] {
+  --flame: #ff6832;
+  --wine: #153825;
+  --sky: #ff6832;
+  --sun: #ffbd49;
+  --peach: #f4e8d1;
+  --white: #fff;
+  --dark: #141213;
+  --olive: #233f23;
+  --moss: #516d41;
+}
+[data-palette="forest"] .palette-sample i:first-child { background: var(--dark) }
+[data-palette="forest"] .palette-sample i:last-child { background: var(--moss) }
+.wordmark footer { padding-top: var(--section-space) }
+.palette-options {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.palette-button[aria-pressed="true"] { border-color: white; box-shadow: 0 0 0 1px white }
+.palette-button[aria-pressed="true"]::after { content: "✓"; font-weight: bold }
+.palette-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  gap: 12px;
+  padding: 10px 18px;
+  border: 1px solid #ffffff70;
+  border-radius: 40px;
+  font: 570 14px/1.4 Inter, sans-serif;
+  background: #0003;
+  color: white;
+  cursor: pointer;
+}
+.palette-button:hover { background: #0006; border-color: white }
+.palette-sample { display: flex; isolation: isolate }
+.palette-sample i { width: 15px; height: 24px; border-radius: 5px; background: var(--flame) }
+.palette-sample i + i { margin-left: -4px }
+.palette-sample i:nth-child(2) { background: var(--wine) }
+.palette-sample i:nth-child(3) { background: var(--sky) }
+.palette-sample i:nth-child(4) { background: var(--sun) }
+.palette-sample i:nth-child(5) { background: var(--peach) }
+.palette-sample i:nth-child(6) { background: var(--white) }
+
+html[data-theme] .site-header {
+  --ink: var(--white);
+  --muted: var(--peach);
+  --rule: #ffffff66;
+}
+html[data-theme] .concept-1 { --red: var(--flame); --paper: var(--peach); color: var(--dark) }
+html[data-theme] .v1-hero[data-study="2"] { --stage: var(--wine) }
+html[data-theme] .v1-hero:not([data-study]) .backdrop { background: var(--wine) }
+html[data-theme] .hero-type h1 { color: var(--sun) }
+html[data-theme] .hero-type .pill.light { background: var(--sky); color: var(--dark) }
+html[data-theme] .hero-type .pill.light:hover { background: var(--white) }
+html[data-theme] .agenda { background: var(--white); color: var(--dark) }
+html[data-theme] .agenda :is(h2,b,summary), html[data-theme] .v1-about .kicker { color: var(--wine) }
+html[data-theme] .v1-about { --intro-ink: var(--wine) }
+html[data-theme] .mark-disc { background: var(--flame) }
+html[data-theme] .v1-methods { background: var(--wine); color: white }
+html[data-theme] .method { border-color: #ffffff66 }
+html[data-theme] .method p { color: var(--peach) }
+html[data-theme] .method-icon { color: var(--sun) }
+html[data-theme] .method .pill { background: var(--sky); color: var(--dark) }
+
+html[data-theme] #regions { --ink: var(--dark); --wash: var(--white); --pin: var(--wine) }
+html[data-theme] .finder-choices button:not(:hover,:focus-visible) { background: var(--sky) }
+html[data-theme] .finder-choices button + button:not(:hover,:focus-visible) { background: var(--sun) }
+html[data-theme] #regions .place-card:not(.chosen) .place-map:before,
+html[data-theme] #regions[data-mode="practitioner"] .chosen .place-map:before { background: var(--sky) }
+html[data-theme] #regions .place-card:first-child:not(.chosen) .place-map:before,
+html[data-theme] #regions[data-mode="practitioner"] .chosen:first-child .place-map:before { background: var(--sun) }
+html[data-theme] .j-design { background: var(--sun); color: var(--dark) }
+html[data-theme] .j-design a { background: var(--wine); color: white }
+html[data-theme] #contact {
+  --ink: var(--dark); --paper: var(--peach); --accent: var(--wine); --on: white;
+}
+html[data-theme] footer { background-color: var(--wine); color: white }
+html[data-theme] footer li a { color: var(--peach) }
+
+html[data-theme="forest"] .site-header { --ink: var(--peach) }
+html[data-theme="forest"] .hero-type h1 { color: var(--peach) }
+html[data-theme="forest"] .v1-about { --intro-ink: var(--moss) }
+html[data-theme="forest"] .v1-methods { color: var(--peach) }
+html[data-theme="forest"] .j-design { background: var(--flame) }
+html[data-theme="forest"] .mark-disc { background: var(--olive) }
+html[data-theme="forest"] footer { background-color: var(--dark) }
+
+html[data-theme="arc"], [data-palette="arc"] {
+  --flame: #8d5aa7;
+  --wine: #121c24;
+  --sky: #42c1b6;
+  --sun: #f47220;
+  --white: #fff;
+  --dark: var(--wine);
+  --peach: color-mix(in srgb, var(--sky) 9%, white);
+}
+[data-palette="arc"] .palette-sample i:last-child { background: var(--white) }
+html[data-theme="arc"] .hero-type h1 { color: var(--white) }
+html[data-theme="arc"] .v1-about { --intro-ink: var(--flame) }
+html[data-theme="arc"] .method { border-color: var(--flame) }
+html[data-theme="arc"] .method-icon { color: var(--sky) }
+html[data-theme="arc"] .j-design { background: var(--flame); color: white }
+html[data-theme="arc"] .j-design a { background: var(--sky); color: var(--dark) }
+html[data-theme="arc"] footer h2 { color: var(--sun) }
+
+.switcher-links .palette-options {
+  display:grid;
+  grid-template-columns:1fr;
+  margin:6px 0 0;
+  padding-top:10px;
+  gap:2px;
+  border-top:1px solid #ffffff29;
+}
+.switcher-links .palette-options::before {
+  content:"Colour theme";
+  padding:0 10px 4px;
+  font:450 12px/1.6 Inter,sans-serif;
+  color:#ccd3e4;
+}
+.switcher-links .palette-button {
+  justify-content:flex-start;
+  padding:8px 10px;
+  gap:10px;
+  min-height:42px;
+  border:0;
+  border-radius:5px;
+  background:none;
+  box-shadow:none;
+}
+.switcher-links .palette-button:hover {background:#ffffff20}
+.switcher-links .palette-button[aria-pressed=true] {background:#ffffff12}
+.switcher-links .palette-button[aria-pressed=true]::after {margin-left:auto}
+.switcher-links .palette-sample {width:58px}
+.switcher-links .palette-sample i {width:13px;height:20px;border-radius:4px}
+.switcher-links [data-palette="original"]::before {
+  content:"";
+  width:58px;
+  height:20px;
+  border-radius:4px;
+  background:linear-gradient(90deg,#27152a 25%,#303129 25% 50%,#cdf781 50% 75%,#fffaf1 75%);
+}
+
+.wordmark footer .giant {color:var(--wordmark-colour,#555652);pointer-events:none}
+.wordmark-options {
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;
+  gap:6px;padding:12px 0 6px;
+}
+.wordmark-options span {font-size:14px;font-weight:550;margin-right:10px}
+.wordmark-options button {
+  background:none;border:2px solid transparent;border-radius:50%;
+  width:40px;height:40px;padding:4px;cursor:pointer;
+}
+.wordmark-options button::before {
+  content:"";display:block;width:100%;height:100%;border-radius:50%;
+  background:var(--swatch);box-shadow:inset 0 0 0 1px #ffffff40;
+}
+.wordmark-options button:hover {border-color:#ffffff80}
+.wordmark-options button[aria-pressed=true] {border-color:white}
+@media(max-width:460px){
+  .wordmark-options span {width:100%;text-align:center;margin:0 0 4px}
+  .wordmark-options {padding-bottom:20px}
+}

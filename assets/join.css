@@ -1,0 +1,19 @@
+#join {position:relative;isolation:isolate;overflow:clip;--pad:max(5vw, (100vw - 1360px)/2)}
+.j-design {display:grid;position:relative;isolation:isolate;align-items:center;gap:24px;grid-template-columns:minmax(0,1fr);padding:var(--section-space) var(--pad);background:#cdf781;color:#132011}
+.j-design p {font-size:clamp(16px,1.32vw,21px);max-width:45ch;margin:0;text-wrap:pretty}
+.j-design a {display:inline-flex;align-items:center;justify-content:space-between;gap:1.5em;background: #21231e;color:white;font-weight:600;border-radius:100px;padding:15px 23px;line-height:1.25}
+.j-design a span {transition:transform .2s}
+.j-design a:hover span {transform:translate(2px,-2px)}
+.j-row {display:flex;align-items:center;justify-content:space-between;gap:22px}
+.j-design h2 {font-size:min(12vw,179px);font-weight:760;letter-spacing:-.085em;white-space:nowrap;text-align:center}
+.j-design .j-art {display:inline-block;width:1.12em;height:.76em;border-radius:90px;background:var(--artwork,url(studies/gesture.webp)) center 24%/cover no-repeat}
+
+#join .j-design h2 {line-height:1}
+#join .j-design a {white-space:nowrap}
+#join .j-art {vertical-align:baseline}
+#join .j-row {border-top:1px solid;padding-top:20px}
+
+@media(max-width:800px){
+ #join .j-design {gap:18px}
+ #join .j-row {flex-direction:column;text-align:center;gap:14px}
+}
