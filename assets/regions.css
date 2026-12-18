@@ -4,11 +4,15 @@
   background:var(--wash);color:var(--ink);padding:var(--section-space) var(--edge);
   overflow:clip;isolation:isolate;position:relative
 }
-/* The opening cards take only the space they need. */
+/* Both steps share the header and card tracks, including on resize. */
 #regions {display:grid;grid-template-columns:minmax(0,1fr)}
 #regions .city-head {grid-area:1 / 1;align-content:start}
 #regions :is(.finder-choices,.city-panels) {grid-area:2 / 1;align-self:start}
-#regions > [inert] {display:none}
+#regions > [inert] {visibility:hidden}
+#regions .finder-choices {align-self:stretch}
+#regions:not(:has(.chosen)) :is(.finder-results, #location-heading span[inert]) {display:none}
+.place-map:empty {aspect-ratio:3/2;width:100%}
+#regions .city-panels[inert] .place-map::before {content:none}
 #regions > * {overflow-anchor:none}
 .city-tools {display:flex;width:fit-content;align-items:center;margin:0 auto 44px;background:white;color:#171819;box-shadow:0 2px 16px #0002;border-radius:40px;padding:4px}
 .city-tools :is(button,select) {border:0;background:none;color:inherit;cursor:pointer;font:600 13px Inter,sans-serif;height:38px}
@@ -116,11 +120,20 @@
 #regions[data-mode="regions"] .chosen .place-map>svg,
 #regions[data-mode="regions"] .chosen .place-map:after {display:none}
 .finder-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
-.finder-choices button {display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(32px,5vw,80px) 12px;padding:clamp(22px,3vw,46px);background:var(--soft);color:inherit;text-align:left;font-weight:570;letter-spacing:-.045em;font-size:clamp(22px,2.6vw,40px);line-height:1.13;border-radius:26px;transition:background-color .25s,color .25s}
+.finder-choices button {display:grid;grid-template-columns:1fr auto;align-items:center;grid-template-rows:1fr auto;gap:24px 16px;padding:clamp(22px,3vw,46px);background:var(--soft);color:inherit;text-align:left;font-weight:570;letter-spacing:-.045em;font-size:clamp(22px,2.6vw,40px);line-height:1.13;border-radius:26px;transition:background-color .25s,color .25s}
 .finder-choices button+button {background:color-mix(in srgb,var(--pin) 14%,var(--wash))}
 .finder-choices svg {width:clamp(48px,5vw,78px);grid-column:1/-1;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.finder-choices span:last-child {border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;width:1.7em;height:1.7em}
+.finder-copy {display:grid;gap:16px}
+.finder-description {font-size:clamp(16px,1.25vw,20px);line-height:1.55;font-weight:400;letter-spacing:normal;text-wrap:pretty}
+.finder-choices .link-arrow {border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;width:1.7em;height:1.7em}
 .finder-choices button:is(:hover,:focus-visible) {background:var(--ink);color:var(--wash)}
+@media(min-width:761px){
+ .finder-choices button {grid-template-rows:1fr auto auto;row-gap:14px}
+ .finder-choices svg {align-self:start}
+ .finder-copy {display:contents}
+ .finder-choices .link-arrow {grid-area:2 / 2}
+ .finder-description {grid-column:1/-1;max-width:54ch}
+}
 #regions[data-mode="regions"] .chosen .place-map:before {background:var(--rule)}
 #regions[data-mode="regions"] .chosen .area-map {display:block;position:relative}
 .area-fills {mask:var(--outline) center/contain no-repeat}
@@ -143,8 +156,11 @@
 .area-more {font-weight:600}
 @media(max-width:760px){
  .finder-choices {grid-template-columns:1fr}
- .finder-choices button {grid-template-columns:auto 1fr auto;gap:16px;font-size:20px}
+ .finder-choices button {grid-template-columns:auto 1fr auto;grid-template-rows:auto;gap:12px;font-size:20px;padding:16px}
  .finder-choices svg {grid-column:auto;width:38px}
+ .finder-copy {gap:6px}
+ .finder-description {font-size:14px;line-height:1.4}
+ .finder-description span {display:none}
  .place-side dl {grid-template-columns:1fr;gap:4px}
  .place-side dd+dt {margin-top:10px}
 }

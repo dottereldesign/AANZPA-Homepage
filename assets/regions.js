@@ -130,6 +130,7 @@
       prepareMaps();
       buildViews();
     } else {
+      title(1);
       views = [];
       results.replaceChildren();
     }
@@ -198,16 +199,23 @@
   }
   // Load the two coastlines when the finder first gets attention, keeping
   // the SVG work off the initial render path. Touch can go straight to click.
-  let cards;
+  // Empty map frames reserve the exact space used by the country picker.
+  const cards = countries.map(([country], i) => {
+    const card = document.createElement('div');
+    card.className = 'place-card';
+    card.innerHTML = `<button class="country-choice"><span>${country}</span><span class="link-arrow" aria-hidden="true"></span></button>
+      <div class="place-map" aria-hidden="true"></div>`;
+    panels.append(card);
+    card.querySelector('button').onclick = () => chooseCountry(i);
+    return card;
+  });
   function prepareMaps() {
-    cards ??= countries.map(createCard);
+    if (!panels.querySelector('svg')) cards.forEach(drawMap);
   }
   choices.addEventListener('pointerenter', prepareMaps, {once:true});
   choices.addEventListener('focusin', prepareMaps, {once:true});
-  function createCard([country,cities], i) {
-    const card = document.createElement('div');
-    card.className = 'place-card';
-    const markers = cities.map(([name,x,y,lx,ly], n) => {
+  function drawMap(card, i) {
+    const markers = countries[i][1].map(([name,x,y,lx,ly], n) => {
       const dir = lx < x ? -1 : 1;
       return `<g data-city="${n}" style="--n:${n}">
         <path pathLength="1" d="M${x} ${y} L${lx} ${ly}h${dir*8}"/>
@@ -216,10 +224,7 @@
         <text class="pin-index" x="${lx+dir*26}" y="${ly+9}" text-anchor="middle">${n+1}</text>
       </g>`;
     }).join('');
-    card.innerHTML = `<button class="country-choice"><span>${country}</span><span class="link-arrow" aria-hidden="true"></span></button>
-      <div class="place-map" aria-hidden="true"><svg viewBox="0 0 600 400">${markers}</svg>${areaMap(committees[i])}</div>`;
-    panels.append(card);
-    card.querySelector('button').onclick = () => chooseCountry(i);
+    card.querySelector('.place-map').innerHTML = `<svg viewBox="0 0 600 400">${markers}</svg>${areaMap(committees[i])}`;
     card.querySelector('svg').onclick = e => {
       const pin = e.target.closest('g');
       if (pin && countryIndex === i) showMembers(+pin.dataset.city);
@@ -246,7 +251,6 @@
       const shape = e.target.closest('[data-area]');
       if (shape && countryIndex === i) showCommittee(+shape.dataset.area);
     };
-    return card;
   }
   const results = document.createElement('div');
   results.className = 'city-panels finder-results';
