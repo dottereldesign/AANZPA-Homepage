@@ -19,7 +19,8 @@
   const introHead = region.querySelector('.city-head');
   const locationHead = region.querySelector('.location-head');
   const heading = locationHead.querySelector('h2');
-  const step = document.createElement('p');
+  const step = document.createElement('nav');
+  step.setAttribute('aria-label', 'Regions breadcrumb');
   step.className = 'regions-step';
   heading.before(step);
   const reset = document.createElement('button');
@@ -196,7 +197,7 @@
     return view;
   }
   function showCommittee(n) {
-    title(3);
+    title(3, committees[countryIndex][n].name);
     highlightArea(n);
     revealSide(views[countryIndex].details[n]);
   }
@@ -292,9 +293,32 @@
       ? {list:areaList(committees[i]), details:committees[i].map(committeeView)}
       : {list:cityList(cities,i), details:cities.map(([city],n)=>memberView(city,i,n))});
   }
-  function title(n) {
-    step.textContent = (mode === 'regions' ? 'Regional contacts' : 'Find a practitioner') +
-      '  /  Step ' + (n + 1) + ' of 4';
+  function title(n, detail) {
+    reset.onclick = () => goBackTo(n);
+    const trail = ['Regions', mode === 'regions' ? 'Regional contacts' : 'Find a practitioner'];
+    if (n >= 2) trail.push(countries[countryIndex][0]);
+    if (detail) trail.push(detail);
+    step.replaceChildren();
+    trail.forEach((name, index) => {
+      if (index) {
+        const separator = document.createElement('span');
+        separator.setAttribute('aria-hidden', 'true');
+        separator.textContent = '/';
+        step.append(separator);
+      }
+      const crumb = document.createElement(index === n ? 'span' : 'button');
+      crumb.textContent = name;
+      if (index === n) crumb.setAttribute('aria-current', 'step');
+      else {
+        crumb.type = 'button';
+        crumb.onclick = () => goBackTo(index + 1);
+      }
+      step.append(crumb);
+    });
+    const progress = document.createElement('span');
+    progress.className = 'step-count';
+    progress.textContent = 'Step ' + (n + 1) + ' of 4';
+    step.append(progress);
     Array.from(heading.children).forEach((label,i) => label.inert = i !== n - 1);
   }
   function revealSide(view, returning = false) {
@@ -348,7 +372,7 @@
   const first = 'Alex Ruby Theo Mira Sam Isabel Nina Elliot Maya Owen Leah Finn Kai Lucy Ari Grace Noah Eva Luca Tessa Leo Ada Jon Lily Robin Cleo Anna Eli Rose Ben'.split(' ');
   const last = 'Martin Patel Wright Walker Chen Perry Reid Moore Scott Singh Cooper Kim Mills Ford James Chen Brooks Park Ross Lee Taylor Shah Grant Bell Nguyen Davis Wood Shaw Hunt Morgan Green'.split(' ');
   function showMembers(n) {
-    title(3);
+    title(3, countries[countryIndex][1][n][0]);
     cards[countryIndex].querySelectorAll('g').forEach((pin,j) => {
       pin.classList.remove('lit');
       pin.classList.toggle('current',n===j);
@@ -368,20 +392,22 @@
     view.querySelector('button').onclick = () => showList(true);
     return view;
   }
-  reset.onclick = () => {
-    if (side?.querySelector('.back-city')) {
-      showList(true);
-      return;
-    }
-    if (countryIndex === -1) {
+  function goBackTo(target) {
+    if (target === 3) return showList(true);
+    const previous = countryIndex;
+    if (previous !== -1) clearCountry();
+    if (target === 1) {
       const previousMode = mode;
       startFinder('', true);
       choices.querySelector('[data-find="' + previousMode + '"]').focus({preventScroll:true});
-      return;
+    } else {
+      title(1);
+      cards[previous].querySelector('button').focus({preventScroll:true});
     }
-    const previous = countryIndex;
+  }
+  function clearCountry() {
+    if (mode === 'regions') highlightArea(-1);
     countryIndex = -1;
-    title(1);
     side.inert = true;
     side = null;
     cards.forEach(card => {
@@ -393,7 +419,6 @@
       card.querySelectorAll('g').forEach(pin => pin.classList.remove('lit','current'));
     });
     stopMotion();
-    cards[previous].querySelector('button').focus({preventScroll:true});
-  };
+  }
   startFinder('');
 })();

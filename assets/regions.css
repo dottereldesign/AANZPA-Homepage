@@ -20,7 +20,19 @@
 .city-tools select {width:170px;text-align:center}
 #regions {--rule:color-mix(in srgb,currentColor 22%,transparent);--soft:color-mix(in srgb,currentColor 6%,transparent)}
 .city-head {display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:42px}
-.city-head .regions-step {width:100%;font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-weight:650}
+.city-head .regions-step {
+  display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;width:100%;
+  font-size:13px;letter-spacing:.07em;text-transform:uppercase;font-weight:650;
+}
+#regions .regions-step button {
+  padding:0;min-height:26px;background:none;color:inherit;border:0;border-radius:2px;
+  font:inherit;letter-spacing:inherit;text-transform:inherit;cursor:pointer;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:var(--rule);
+}
+#regions .regions-step button:is(:hover,:focus-visible) {text-decoration-color:currentColor}
+.regions-step button:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.regions-step [aria-hidden] {opacity:.45}
+.regions-step .step-count {border-left:1px solid var(--rule);padding-left:10px;white-space:nowrap}
 .city-head h2 {width:100%}
 #location-heading {display:grid;grid-template-columns:minmax(0,1fr)}
 #location-heading span {grid-area:1 / 1}
@@ -92,6 +104,7 @@
 }
 @media(max-width:760px){
  .city-head {margin-bottom:26px;gap:12px}
+ .city-head .regions-step {font-size:11px;gap:4px 7px;letter-spacing:.04em}
  .city-head a,.city-head button {font-size:12px;padding:10px}
  .city-tools {margin-bottom:32px}
  .city-panels {grid-template-columns:1fr}
