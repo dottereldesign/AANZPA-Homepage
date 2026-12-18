@@ -39,7 +39,7 @@
       load(target, ...pending.get(target));
       pending.delete(target);
     }
-  }, {rootMargin: "600px"});
+  }, {rootMargin: "300px 0px"});
   for (const [selector, ...source] of photos) {
     const frame = document.querySelector(selector);
     if (!observer || selector === ".agenda-photo") load(frame, ...source);

@@ -126,8 +126,10 @@
     region.dataset.mode = mode;
     introHead.inert = choices.inert = !!mode;
     locationHead.inert = panels.inert = results.inert = !mode;
-    if (mode) buildViews();
-    else {
+    if (mode) {
+      prepareMaps();
+      buildViews();
+    } else {
       views = [];
       results.replaceChildren();
     }
@@ -194,7 +196,15 @@
     highlightArea(n);
     revealSide(views[countryIndex].details[n]);
   }
-  const cards = countries.map(([country,cities], i) => {
+  // Load the two coastlines when the finder first gets attention, keeping
+  // the SVG work off the initial render path. Touch can go straight to click.
+  let cards;
+  function prepareMaps() {
+    cards ??= countries.map(createCard);
+  }
+  choices.addEventListener('pointerenter', prepareMaps, {once:true});
+  choices.addEventListener('focusin', prepareMaps, {once:true});
+  function createCard([country,cities], i) {
     const card = document.createElement('div');
     card.className = 'place-card';
     const markers = cities.map(([name,x,y,lx,ly], n) => {
@@ -237,7 +247,7 @@
       if (shape && countryIndex === i) showCommittee(+shape.dataset.area);
     };
     return card;
-  });
+  }
   const results = document.createElement('div');
   results.className = 'city-panels finder-results';
   panels.after(results);

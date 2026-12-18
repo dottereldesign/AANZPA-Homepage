@@ -99,7 +99,7 @@ body:has(.concept) {display:block}
 .v1-about:not([data-study]) .photo:last-child {background-image:url("studies/walk.webp");background-position-y:12%}
 .capsule {border-radius:999px}
 .mark-disc {background:#292c24;display:grid;place-items:center}
-.mark-disc img {width:58%;filter:brightness(0) invert(1)}
+.mark-disc img {width:58%;height:auto;filter:brightness(0) invert(1)}
 #research {
   display:grid;
   grid-template-columns:auto 1fr auto;
