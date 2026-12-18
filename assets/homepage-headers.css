@@ -43,7 +43,7 @@ html:has(.wordmark) { scroll-padding-top:80px }
 }
 .head-inner { max-width:1440px;margin:auto;padding:18px clamp(24px,4vw,72px);display:flex;align-items:center;gap:32px }
 .mast-logo { display:inline-flex;align-items:center;gap:12px;font-size:clamp(27px,3.2vw,48px);line-height:1;font-weight:730;letter-spacing:-.072em }
-.mast-logo img { width:1.28em;filter:brightness(0) invert(1) }
+.mast-logo img { width:1.28em;height:auto;filter:brightness(0) invert(1) }
 .wordmark .mast-logo { min-height:1em }
 .wordmark .mast-logo > span { font-size:.92em; text-box:trim-both cap alphabetic }
 .mast-name,.nav-toggle { display:none }

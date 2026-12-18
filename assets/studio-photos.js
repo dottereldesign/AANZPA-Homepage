@@ -15,22 +15,37 @@
     return Math.min(0, Math.max(size - length, size / 2 - focus * length));
   }
 
-  for (const [selector, file, focusX, focusY] of photos) {
-    const frame = document.querySelector(selector);
+  function load(frame, file, focusX, focusY) {
     const photo = new Image();
-    function resize() {
-      const w = frame.clientWidth, h = frame.clientHeight;
+    function resize([entry]) {
+      const w = Math.round(entry.contentRect.width), h = Math.round(entry.contentRect.height);
       const scale = Math.max(w / photo.naturalWidth, h / photo.naturalHeight);
       const width = photo.naturalWidth * scale, height = photo.naturalHeight * scale;
       const x = offset(w, width, focusX), y = offset(h, height, focusY);
       frame.style.setProperty("--studio-photo",
         'url("' + photo.src + '") ' + x + 'px ' + y + 'px / ' + width + 'px ' + height + 'px no-repeat');
-    }
-    photo.onload = () => {
-      resize();
-      new ResizeObserver(resize).observe(frame);
       frame.dataset.photoState = "ready";
-    };
+    }
+    photo.onload = () => new ResizeObserver(resize).observe(frame);
     photo.src = new URL(file, assets).href;
+  }
+
+  // Fetch the next section before it scrolls into view, including deep links.
+  const pending = new Map();
+  const observer = 'IntersectionObserver' in window && new IntersectionObserver(entries => {
+    for (const {target, isIntersecting} of entries) {
+      if (!isIntersecting) continue;
+      observer.unobserve(target);
+      load(target, ...pending.get(target));
+      pending.delete(target);
+    }
+  }, {rootMargin: "600px"});
+  for (const [selector, ...source] of photos) {
+    const frame = document.querySelector(selector);
+    if (!observer || selector === ".agenda-photo") load(frame, ...source);
+    else {
+      pending.set(frame, source);
+      observer.observe(frame);
+    }
   }
 })();

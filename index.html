@@ -1,15 +1,26 @@
 <!doctype html>
-<html lang="en-NZ" data-theme="arc">
+<html lang="en-NZ" data-theme="arc" data-fonts="1">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Homepage #1 | AANZPA</title>
+  <title>AANZPA | Australian and Aotearoa New Zealand Psychodrama Association</title>
+  <meta name="description" content="Explore psychodrama, find a practitioner or regional contact, and discover AANZPA workshops, training and events across Australia and Aotearoa New Zealand.">
+  <link rel="icon" href="assets/encounter-blue.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/inter-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
   <script>
     if (!location.hash && matchMedia("(prefers-reduced-motion: no-preference)").matches) {
       document.documentElement.classList.add("logo-opening");
       // Leave the page usable even if the intro script fails to load.
       window.logoFallback = setTimeout(() => document.documentElement.classList.remove("logo-opening"), 10000);
     }
+    const radiusKey = 'aanzpa.standalone.radius';
+    const fontKey = 'aanzpa.standalone.fonts.v2';
+    try {
+      const fonts = localStorage.getItem(fontKey);
+      if (/^[12357]$/.test(fonts)) document.documentElement.dataset.fonts = fonts;
+      if (localStorage.getItem(radiusKey) === 'straight') document.documentElement.classList.add('straight-corners');
+    } catch {}
   </script>
   <link rel="stylesheet" href="assets/inter.css">
   <link rel="stylesheet" href="assets/homepage-footers.css">
@@ -37,18 +48,91 @@
   <link rel="stylesheet" href="assets/method-icons.css">
   <link rel="stylesheet" href="assets/fonts/pairings.css">
   <script src="assets/method-icons.js" defer></script>
-  <script>
-    const radiusKey = 'aanzpa.standalone.radius';
-    const fontKey = 'aanzpa.standalone.fonts.v2';
-    try {
-      const fonts = localStorage.getItem(fontKey);
-      if (/^[12357]$/.test(fonts)) document.documentElement.dataset.fonts = fonts;
-      if (localStorage.getItem(radiusKey) === 'straight') document.documentElement.classList.add('straight-corners');
-    } catch {}
-  </script>
 </head>
 <body class="wordmark">
-  <header class="site-header"></header>
+  <header class="site-header">
+    <div class="head-inner">
+      <a class="mast-logo" href="index.html" aria-label="AANZPA home">
+        <img src="assets/encounter-blue.svg" width="560" height="306" alt=""><span>AANZPA</span>
+      </a>
+      <span class="mast-name">Australian and Aotearoa New Zealand<br>Psychodrama Association</span>
+      <button class="nav-toggle" aria-expanded="false" aria-controls="header-navigation">Menu <span aria-hidden="true">☰</span></button>
+      <div class="nav-shell" id="header-navigation">
+        <nav class="utility" aria-label="Member and contact links">
+          <a href="https://aanzpa.org/contact/">Contact</a>
+          <a href="https://aanzpa.org/wp-login.php">Member login</a>
+          <details class="search-nav">
+            <summary aria-label="Search" title="Search">
+              <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                <circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/>
+              </svg>
+            </summary>
+            <form class="nav-search" action="https://aanzpa.org/" role="search">
+              <input type="search" name="s" aria-label="Search AANZPA" placeholder="Search AANZPA" required>
+              <button type="submit">Search</button>
+            </form>
+          </details>
+        </nav>
+        <nav class="primary" aria-label="Main navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <details class="subnav">
+            <summary>About</summary>
+            <div class="nav-panel">
+              <a href="https://aanzpa.org/about/">About AANZPA</a>
+              <a href="https://aanzpa.org/about/objects/">Objects</a>
+              <a href="https://aanzpa.org/events/">Events</a>
+              <a href="https://aanzpa.org/about/ethics/">Ethics</a>
+              <a href="https://aanzpa.org/about/board-of-examiners/">Board of Examiners</a>
+              <a href="https://aanzpa.org/about/executive/">Executive</a>
+              <a href="https://aanzpa.org/about/membership/">Membership</a>
+              <a href="https://aanzpa.org/about/communbity-network/">Community Network</a>
+              <a href="https://aanzpa.org/about/ohomairaki/">Ohomairaki</a>
+              <a href="https://aanzpa.org/about/regions/">Regions</a>
+              <a href="https://aanzpa.org/about/research/">Research</a>
+            </div>
+          </details>
+          <details class="subnav">
+            <summary>Psychodrama</summary>
+            <div class="nav-panel">
+              <a href="https://aanzpa.org/about-psychodrama/">Psychodrama</a>
+              <a href="https://aanzpa.org/about-psychodrama/psychodrama/">Psychodrama</a>
+              <a href="https://aanzpa.org/about-psychodrama/sociodrama/">Sociodrama</a>
+              <a href="https://aanzpa.org/about-psychodrama/sociometry/">Sociometry</a>
+              <a href="https://aanzpa.org/about-psychodrama/role-training/">Role Training</a>
+            </div>
+          </details>
+          <a href="https://aanzpa.org/training/">Training</a>
+          <a href="https://aanzpa.org/aanzpa-conferences/">Conferences</a>
+          <details class="subnav">
+            <summary>Publications</summary>
+            <div class="nav-panel">
+              <a href="https://aanzpa.org/publications/">All publications</a>
+              <a href="https://aanzpa.org/journals/">Journal</a>
+              <a href="https://aanzpa.org/publications/monthly-letter-by-max-clayton/">Monthly Letter</a>
+            </div>
+          </details>
+          <a class="nav-join" href="https://aanzpa.org/membership-join/">Join us</a>
+          <details class="subnav" data-members hidden>
+            <summary>Members</summary>
+            <div class="nav-panel">
+              <a href="https://aanzpa.org/members/agm-reports/">AGM Minutes and Reports</a>
+              <a href="https://aanzpa.org/about/membership/">About Membership</a>
+              <a href="https://aanzpa.org/members/board-of-examiners/">Board of Examiners</a>
+              <a href="https://aanzpa.org/members/currency/">Currency</a>
+              <a href="https://aanzpa.org/members/member-list/">Members List</a>
+              <a href="https://aanzpa.org/community-network-list/">Community Network List</a>
+              <a href="https://aanzpa.org/members/socio/">Socio</a>
+              <a href="https://aanzpa.org/members/sponsor/">Sponsor a Member</a>
+              <a href="https://aanzpa.org/submit-your-event/">Submit your Event</a>
+              <a href="https://aanzpa.org/members/theses/">Theses</a>
+              <a href="https://aanzpa.org/members/video/">Video</a>
+              <a href="https://aanzpa.org/logout/">Logout</a>
+            </div>
+          </details>
+        </nav>
+      </div>
+    </div>
+  </header>
   <main class="concept concept-1">
    <section class="v1-hero hero" data-study="2" data-arc="tide" data-arc-bg="charcoal">
     <div aria-hidden="true" class="hero-window">
@@ -111,7 +195,20 @@
     </div>
     </div>
     <div class="hero-type">
-     <img class="hero-symbol" src="assets/encounter-blue.svg" width="560" height="306" alt="">
+     <svg class="mast-rings hero-symbol" viewBox="0 0 560 306" aria-hidden="true" fill="none">
+       <defs>
+         <mask id="hero-upper" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600">
+           <rect x="-300" y="-300" width="600" height="600" fill="white"/>
+           <path stroke="black" d="M-260 254 A260 260 0 0 1 0 -6"/>
+         </mask>
+         <mask id="hero-lower" maskUnits="userSpaceOnUse" x="-300" y="-300" width="600" height="600">
+           <rect x="-300" y="-300" width="600" height="600" fill="white"/>
+           <path stroke="black" d="M260 -254 A260 260 0 0 1 0 6"/>
+         </mask>
+       </defs>
+       <g class="mast-upper"><g mask="url(#hero-upper)"><circle r="260" pathLength="100"/></g></g>
+       <g class="mast-lower"><g mask="url(#hero-lower)"><circle r="260" pathLength="100" transform="rotate(180)"/></g></g>
+     </svg>
      <h1>AANZPA</h1>
      <p class="kicker">
       <strong>Australian and Aotearoa New&nbsp;Zealand Psychodrama Association</strong>
@@ -518,13 +615,13 @@
       <h2 id="contact-heading">Get in touch</h2>
       <a href="mailto:admin@aanzpa.org">admin@aanzpa.org</a>
      </div>
-     <form action="mailto:admin@aanzpa.org" method="post" enctype="text/plain">
+     <form method="post">
       <label>First name <span class="required-mark" aria-hidden="true">*</span><input name="first" autocomplete="given-name" required></label>
       <label>Last name <span class="required-mark" aria-hidden="true">*</span><input name="last" autocomplete="family-name" required></label>
       <label>Email <span class="required-mark" aria-hidden="true">*</span><input type="email" name="email" autocomplete="email" required></label>
       <label>Question <span class="required-mark" aria-hidden="true">*</span><textarea name="question" rows="4" required></textarea></label>
       <div class="contact-send">
-       <button type="submit">Contact AANZPA <span class="link-arrow" aria-hidden="true"></span></button>
+       <button type="submit" disabled>Contact AANZPA <span class="link-arrow" aria-hidden="true"></span></button>
       </div>
      </form>
     </div>
@@ -622,7 +719,7 @@
         const sample = menu.querySelector('.font-options output');
         const [prev, next] = menu.querySelectorAll('.font-controls button');
         function applyFonts(save) {
-          root.dataset.fonts = fonts.value;
+          if (save) root.dataset.fonts = fonts.value;
           fonts.previousElementSibling.textContent = String(fonts.selectedIndex + 1).padStart(2, '0') + ' / ' + fonts.length;
           const [heading, body] = fonts.selectedOptions[0].text.split(' · ')[1].split(' / ');
           sample.firstElementChild.textContent = heading;

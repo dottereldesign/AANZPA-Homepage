@@ -38,7 +38,6 @@
   const resize = new ResizeObserver(measure);
   resize.observe(track);
   resize.observe(track.firstElementChild);
-  measure();
 
   track.parentElement.addEventListener('keydown', event => {
     if (event.altKey || event.ctrlKey || event.metaKey) return;
