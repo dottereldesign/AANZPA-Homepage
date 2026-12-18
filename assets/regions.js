@@ -170,7 +170,10 @@
     view.querySelectorAll('button').forEach((button,n)=>{
       button.onclick = () => showCommittee(n);
       for (const event of ['pointerenter','focus','pointerleave','blur']) {
-        button.addEventListener(event,()=>highlightArea(event==='pointerenter'||event==='focus'?n:-1));
+        button.addEventListener(event,()=>{
+          // Leaving the list for a committee must not clear its map selection.
+          if (!view.inert) highlightArea(event==='pointerenter'||event==='focus'?n:-1);
+        });
       }
     });
     return view;

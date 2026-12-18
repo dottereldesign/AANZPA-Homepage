@@ -137,8 +137,9 @@
 #regions[data-mode="regions"] .chosen .area-map {display:block;position:relative}
 .area-fills {mask:var(--outline) center/contain no-repeat}
 .area-fills polygon {cursor:pointer;stroke:var(--wash);stroke-width:1.5;transition:opacity .25s,filter .25s}
-.area-fills:has(.active-area) polygon:not(.active-area) {opacity:.38}
-.area-fills polygon:is(:hover,.active-area) {filter:saturate(1.6);opacity:1!important}
+.area-fills:has(.active-area) polygon:not(.active-area) {opacity:.32;filter:saturate(.3)}
+.area-fills:not(:has(.active-area)) polygon:hover,
+.area-fills polygon.active-area {filter:saturate(1.6);opacity:1!important}
 .area-labels {position:absolute;inset:0;pointer-events:none}
 .area-labels g {pointer-events:visiblePainted}
 .area-labels g.active-area text {font-weight:800;fill:var(--pin)}
