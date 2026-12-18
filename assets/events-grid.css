@@ -15,8 +15,7 @@
 .events-heading {display:grid;gap:16px}
 .events-links {font-size:15px;font-weight:560}
 .events-links .pill {background:var(--event-ink);color:white}
-.events-links .pill:hover {background:var(--event-ink);color:white}
-.events-links a:hover {text-decoration:underline}
+.events-links .pill:hover {background:color-mix(in srgb,var(--event-ink) 84%,white)}
 .events-grid {
   --visible:4;
   --gap:clamp(16px,1.5vw,24px);
@@ -39,8 +38,7 @@
 .events-grid.is-dragging,.events-grid.is-dragging * {cursor:grabbing}
 .events-grid .event-tile:focus-visible {outline:3px solid var(--event-ink);outline-offset:3px}
 .event-date {
-  position:absolute;
-  inset:auto 0 0;
+  position:relative;
   display:flex;
   align-items:center;
   gap:6px;
@@ -87,7 +85,12 @@
   text-decoration:none;
   box-shadow:0 0 0 1px #121c2412;
 }
-.event-cover {aspect-ratio:16/9;position:relative;overflow:hidden}
+.event-cover {
+  display:grid;
+  grid-template-rows:minmax(0,1fr) auto;
+  aspect-ratio:16/9;
+  overflow:hidden;
+}
 .event-cover img {width:100%;height:100%;object-fit:cover;display:block}
 .event-tile h3 {font-size:clamp(21px,1.73vw,27px);margin:var(--inset) var(--inset) 10px;text-wrap:pretty}
 .event-tile p {font-size:14px;margin:0 var(--inset) 20px;opacity:.82}
@@ -102,7 +105,7 @@
   font-weight:600;
 }
 .event-more span {font-size:21px;line-height:1}
-.event-tile:is(:hover,:focus-visible) .event-more {text-decoration:underline;text-underline-offset:4px}
+.event-tile:focus-visible .event-more {text-decoration:underline;text-underline-offset:4px}
 @media (prefers-reduced-motion:no-preference) {
   .event-cover img {transition:transform .45s ease}
   .event-tile:is(:hover,:focus-visible) img {transform:scale(1.05)}

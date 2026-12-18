@@ -19,7 +19,6 @@
   const introHead = region.querySelector('.city-head');
   const locationHead = region.querySelector('.location-head');
   const heading = locationHead.querySelector('h2');
-  const intro = region.querySelector('.regions-intro');
   const step = document.createElement('p');
   step.className = 'regions-step';
   heading.before(step);
@@ -69,9 +68,6 @@
   function reveal(stage) {
     stopMotion();
     if (reduce.matches) return;
-    if (mode) enter(step,0);
-    enter(mode ? heading : introHead.querySelector('h2'),45);
-    if (!mode) enter(intro,85);
     if (countryIndex < 0) {
       const items = mode ? cards : choices.querySelectorAll('button');
       items.forEach((node,i)=>enter(node,105+i*125,i));
@@ -83,7 +79,7 @@
     const times = mapReveal(card,delay,detail);
     const base = detail ? 80 : delay+50;
     side.querySelectorAll(':scope > :is(h3,p,button,a)').forEach((el,i)=>{
-      if (!el.matches('.area-more')) enter(el,base+i*55);
+      if (!el.matches('.area-more,.back-city')) enter(el,base+i*55);
     });
     const rows = side.querySelectorAll('.city-list button,.area-list button,li,dt');
     rows.forEach((row,i)=>{
@@ -129,9 +125,13 @@
     mode = nextMode;
     region.dataset.mode = mode;
     introHead.inert = choices.inert = !!mode;
-    locationHead.inert = panels.inert = !mode;
+    locationHead.inert = panels.inert = results.inert = !mode;
+    if (mode) buildViews();
+    else {
+      views = [];
+      results.replaceChildren();
+    }
     region.setAttribute('aria-labelledby', mode ? 'location-heading' : 'regions-heading');
-    title(1,'Choose your location');
     if (returning) stopMotion();
     else reveal('intro');
   }
@@ -159,28 +159,23 @@
     const card = cards[countryIndex];
     card.querySelectorAll('[data-area]').forEach(el=>el.classList.toggle('active-area',+el.dataset.area===n));
   }
-  function showAreas(returning) {
-    title(2,'Choose your region');
-    highlightArea(-1);
-    const entries = committees[countryIndex];
-    side.innerHTML = `<h3 tabindex="-1">${entries.length} regions</h3>
+  function areaList(entries) {
+    const view = createView(`<h3 tabindex="-1">${entries.length} regions</h3>
       <div class="area-list">${entries.map((r,n)=>
        `<button style="--swatch:${r.colour}"><span>${n+1}</span>${r.name}<span class="link-arrow" aria-hidden="true"></span></button>`).join('')}</div>
-      <p>Map boundaries are approximate.</p>`;
-    side.querySelectorAll('button').forEach((button,n)=>{
+      <p>Map boundaries are approximate.</p>`);
+    view.querySelectorAll('button').forEach((button,n)=>{
       button.onclick = () => showCommittee(n);
       for (const event of ['pointerenter','focus','pointerleave','blur']) {
         button.addEventListener(event,()=>highlightArea(event==='pointerenter'||event==='focus'?n:-1));
       }
     });
-    revealSide(returning);
+    return view;
   }
-  function showCommittee(n) {
-    const r = committees[countryIndex][n];
-    title(3,'Regional contacts');
+  function committeeView(r) {
     const mail = address => `<a href="mailto:${address}">${address}</a>`;
     const row = (label,value) => `<dt>${label}</dt><dd>${value}</dd>`;
-    side.innerHTML = `<button class="back-city">← Change region</button>
+    const view = createView(`<button class="back-city">← Change region</button>
       <h3 tabindex="-1" class="committee-heading" style="--swatch:${r.colour}">AANZPA ${r.name}</h3>
       <dl>
        ${row('President',r.president+(r.slug==='wa'?'<br>'+mail('barrett.andrea@gmail.com'):''))}
@@ -190,10 +185,14 @@
        ${r.email?row('Contact',mail(r.email)+(r.slug==='wa'?'<br>For members to email the committee.':'')):''}
        ${r.slug==='canterbury'?row('Mailing list','<a href="https://mailchi.mp/ccb39f956f63/aanzpa-canterbury">Subscribe to Canterbury/Westland’s mailing list</a> for professional and personal development workshop updates.'):''}
       </dl>
-      <a class="area-more" href="https://aanzpa.org/about/regions/${r.slug}/">More information <span class="link-arrow" aria-hidden="true"></span></a>`;
-    side.querySelector('button').onclick = () => showAreas(true);
+      <a class="area-more" href="https://aanzpa.org/about/regions/${r.slug}/">More information <span class="link-arrow" aria-hidden="true"></span></a>`);
+    view.querySelector('button').onclick = () => showList(true);
+    return view;
+  }
+  function showCommittee(n) {
+    title(3);
     highlightArea(n);
-    revealSide();
+    revealSide(views[countryIndex].details[n]);
   }
   const cards = countries.map(([country,cities], i) => {
     const card = document.createElement('div');
@@ -239,15 +238,52 @@
     };
     return card;
   });
-  const side = document.createElement('div');
-  side.className = 'place-side';
-  panels.append(side);
-  function title(n, text) {
+  const results = document.createElement('div');
+  results.className = 'city-panels finder-results';
+  panels.after(results);
+  let views = [], side = null;
+  function createView(html) {
+    const view = document.createElement('div');
+    view.className = 'place-side';
+    view.inert = true;
+    view.innerHTML = html;
+    results.append(view);
+    return view;
+  }
+  function buildViews() {
+    // Size the heading from all three titles so wrapping can't move the maps.
+    const titles = mode === 'regions'
+      ? ['Choose your location', 'Choose your region', 'Regional contacts']
+      : ['Choose your location', 'Choose your city', 'Example practitioners'];
+    heading.replaceChildren(...titles.map(text => {
+      const label = document.createElement('span');
+      label.textContent = text;
+      return label;
+    }));
+    title(1);
+
+    // On small screens the selected map sits above the results. Reserve its
+    // height before a country is chosen, using the same label and aspect ratio.
+    const space = document.createElement('div');
+    space.className = 'map-space';
+    space.inert = true;
+    const label = cards[1].querySelector('button').cloneNode(true);
+    label.className = 'map-label';
+    space.append(label);
+    results.replaceChildren(space);
+    views = countries.map(([,cities],i) => mode === 'regions'
+      ? {list:areaList(committees[i]), details:committees[i].map(committeeView)}
+      : {list:cityList(cities,i), details:cities.map(([city],n)=>memberView(city,i,n))});
+  }
+  function title(n) {
     step.textContent = (mode === 'regions' ? 'Regional contacts' : 'Find a practitioner') +
       '  /  Step ' + (n + 1) + ' of 4';
-    heading.textContent = text;
+    Array.from(heading.children).forEach((label,i) => label.inert = i !== n - 1);
   }
-  function revealSide(returning = false) {
+  function revealSide(view, returning = false) {
+    if (side) side.inert = true;
+    side = view;
+    side.inert = false;
     side.querySelector('h3').focus({preventScroll:true});
     if (returning) stopMotion();
     else reveal('selection');
@@ -263,8 +299,7 @@
     other.style.left = bounds.left - panels.getBoundingClientRect().left + 'px';
     card.classList.add('chosen');
     card.querySelector('button').disabled = true;
-    if (mode === 'regions') showAreas(false);
-    else showCities(false);
+    showList(false);
     other.style.top = bounds.top - panels.getBoundingClientRect().top + "px";
     if (!reduce.matches) {
       const end = card.getBoundingClientRect();
@@ -274,48 +309,51 @@
         i?240:0,485);
     }
   }
-  function showCities(returning) {
-    title(2,'Choose your city');
-    const [,cities] = countries[countryIndex];
-    cards[countryIndex].querySelector('.current')?.classList.remove('current');
-    side.innerHTML = `<h3 tabindex="-1">${cities.length} cities</h3><div class="city-list">${cities.map(([name],n)=>
-      `<button><span>${String(n+1).padStart(2,'0')}</span>${name}<span class="link-arrow" aria-hidden="true"></span></button>`).join('')}</div>`;
-    side.querySelectorAll('button').forEach((button,n) => {
-      const pin = cards[countryIndex].querySelectorAll('g')[n];
+  function showList(returning) {
+    title(2);
+    if (mode === 'regions') highlightArea(-1);
+    else cards[countryIndex].querySelector('.current')?.classList.remove('current');
+    revealSide(views[countryIndex].list, returning);
+  }
+  function cityList(cities, i) {
+    const view = createView(`<h3 tabindex="-1">${cities.length} cities</h3><div class="city-list">${cities.map(([name],n)=>
+      `<button><span>${String(n+1).padStart(2,'0')}</span>${name}<span class="link-arrow" aria-hidden="true"></span></button>`).join('')}</div>`);
+    view.querySelectorAll('button').forEach((button,n) => {
+      const pin = cards[i].querySelectorAll('g')[n];
       button.onclick = () => showMembers(n);
       for (const event of ['pointerenter','focus','pointerleave','blur']) {
         button.addEventListener(event,()=>pin.classList.toggle('lit',event==='pointerenter'||event==='focus'));
       }
     });
-    revealSide(returning);
+    return view;
   }
   // Mix fictional names locally, without collecting or displaying member records.
   const first = 'Alex Ruby Theo Mira Sam Isabel Nina Elliot Maya Owen Leah Finn Kai Lucy Ari Grace Noah Eva Luca Tessa Leo Ada Jon Lily Robin Cleo Anna Eli Rose Ben'.split(' ');
   const last = 'Martin Patel Wright Walker Chen Perry Reid Moore Scott Singh Cooper Kim Mills Ford James Chen Brooks Park Ross Lee Taylor Shah Grant Bell Nguyen Davis Wood Shaw Hunt Morgan Green'.split(' ');
   function showMembers(n) {
-    const [,cities] = countries[countryIndex];
-    const city = cities[n][0];
-    const offset = (countryIndex * 6 + n) * 6;
-    title(3,'Example practitioners');
+    title(3);
     cards[countryIndex].querySelectorAll('g').forEach((pin,j) => {
       pin.classList.remove('lit');
       pin.classList.toggle('current',n===j);
     });
-    side.innerHTML = `<button class="back-city">← Change city</button>
+    revealSide(views[countryIndex].details[n]);
+  }
+  function memberView(city,i,n) {
+    const offset = (i * 6 + n) * 6;
+    const view = createView(`<button class="back-city">← Change city</button>
       <h3 tabindex="-1">${city}</h3><p>Example names and email addresses</p>
       <ul>${Array.from({length:6},(_,k)=>{
         const a = first[(offset+k)%first.length], b = last[((offset+k)*7)%last.length];
         const email = `${a}.${b[0]}@example.com`.toLowerCase();
         return `<li><span aria-hidden="true">${a[0]+b[0]}</span>
           <div>${a} ${b}<small>${email}</small></div></li>`;
-      }).join('')}</ul>`;
-    side.querySelector('button').onclick = () => showCities(true);
-    revealSide();
+      }).join('')}</ul>`);
+    view.querySelector('button').onclick = () => showList(true);
+    return view;
   }
   reset.onclick = () => {
-    if (side.querySelector('.back-city')) {
-      if (mode === 'regions') showAreas(true);
-      else showCities(true);
+    if (side?.querySelector('.back-city')) {
+      showList(true);
       return;
     }
     if (countryIndex === -1) {
@@ -326,8 +364,9 @@
     }
     const previous = countryIndex;
     countryIndex = -1;
-    title(1,'Choose your location');
-    side.replaceChildren();
+    title(1);
+    side.inert = true;
+    side = null;
     cards.forEach(card => {
       card.getAnimations().forEach(animation=>animation.cancel());
       card.classList.remove('chosen','leaving');

@@ -1,33 +1,18 @@
 (() => {
   if (document.documentElement.classList.contains("deck-mode")) return;
 
-  const pages = [
-    ["https://dottereldesign.github.io/AANZPA-Homepage-and-Brand/index.html", "Homepage"],
-    ["index.html", "Homepage #1"],
-    ["https://dottereldesign.github.io/AANZPA-Homepage-and-Brand/homepage-2.html", "Homepage #2"],
-    ["https://dottereldesign.github.io/AANZPA-Homepage-and-Brand/homepage-3.html", "Homepage #3"],
-    ["https://dottereldesign.github.io/AANZPA-Homepage-and-Brand/copywrite.html", "Copywrite"]
-  ];
-  const current = location.pathname.split("/").pop() || "index.html";
   const switcher = document.createElement("div");
   switcher.className = "page-switcher";
   switcher.innerHTML = `
-    <button type="button" class="switcher-toggle" aria-label="Pages menu" aria-expanded="false" aria-controls="switcher-pages">
+    <button type="button" class="switcher-toggle" aria-label="Preview settings" aria-expanded="false" aria-controls="switcher-pages">
       <span class="switcher-icon" aria-hidden="true"></span>
     </button>
     <div class="switcher-fold" inert>
-      <nav id="switcher-pages" class="switcher-links" aria-label="Homepage switcher"></nav>
+      <div id="switcher-pages" class="switcher-links" role="group" aria-label="Preview settings"></div>
     </div>`;
   const toggle = switcher.querySelector("button");
   const fold = switcher.querySelector(".switcher-fold");
-  const nav = switcher.querySelector("nav");
-  for (const [path, label] of pages) {
-    const link = document.createElement("a");
-    link.href = path;
-    link.textContent = label;
-    if (path === current) link.setAttribute("aria-current", "page");
-    nav.append(link);
-  }
+  const settings = switcher.querySelector("#switcher-pages");
 
   const loginLinks = document.querySelectorAll('.site-header a[href$="/wp-login.php"], footer a[href$="/wp-login.php"]');
   if (loginLinks.length) {
@@ -38,7 +23,7 @@
     preview.setAttribute("role", "switch");
     preview.setAttribute("aria-label", "Preview logged-in view");
     preview.innerHTML = '<span><small>Member preview</small><span></span></span><i aria-hidden="true"></i>';
-    nav.prepend(preview);
+    settings.prepend(preview);
     const accounts = Array.from(loginLinks, login => {
       const logout = document.createElement("button");
       logout.type = "button";

@@ -23,27 +23,13 @@
   }
 
   function start() {
-    const logo = header.querySelector(".mast-logo");
-    if (!logo) return;
     animateSymbol(document.querySelector(".v1-hero .hero-symbol"), "hero");
-    const name = logo.querySelector("span");
-    const letters = document.createElement("span");
-    letters.textContent = name.textContent;
-    name.replaceChildren(letters);
-    header.querySelectorAll(".utility > *, .primary > *").forEach((item, i) => {
-      const target = item.matches("details") ? item.querySelector("summary") : item;
-      target.style.setProperty("--arrival", (320 + 78 * i) + "ms");
-    });
     const root = document.documentElement;
     const symbol = document.querySelector(".v1-hero .hero-symbol");
     const motion = matchMedia("(prefers-reduced-motion: no-preference)");
-    const toggle = document.querySelector(".glow-switch");
-    let glow = true;
-    let arrivalTimer;
     const mergeHold = 10;
     let gapOffset = -100;
     try {
-      glow = localStorage.getItem("aanzpa-standalone-logo-glow") !== "off";
       const gap = Number.parseInt(localStorage.getItem("aanzpa-standalone-gap-offset"), 10);
       if (Math.abs(gap) <= 300 && gap % 50 === 0) gapOffset = gap;
     } catch { /* Use the default timings when storage is unavailable. */ }
@@ -77,13 +63,11 @@
       root.classList.remove("logo-opening");
       if (!skip) {
         root.classList.add("hero-arrival");
-        arrivalTimer = setTimeout(() => root.classList.remove("hero-arrival"), 3500);
+        setTimeout(() => root.classList.remove("hero-arrival"), 3500);
       }
     }
     function play() {
-      clearTimeout(arrivalTimer);
       root.classList.remove("hero-arrival", "logo-opening");
-      symbol.classList.toggle("glowing", glow);
       const box = symbol.getBoundingClientRect();
       const top = header.getBoundingClientRect().bottom;
       const card = document.querySelector(".agenda").getBoundingClientRect();
@@ -99,30 +83,16 @@
     symbol.addEventListener("animationend", event => {
       if (event.animationName === "logo-land") reveal();
     });
-    function syncSwitch() {
-      toggle.hidden = !motion.matches || scrollY > 1;
-      toggle.setAttribute("aria-checked", String(glow));
-      if (toggle.hidden) reveal(true);
+    for (const type of ["keydown", "pointerdown", "orientationchange"]) {
+      window.addEventListener(type, () => reveal(true), {once:true});
     }
-    toggle.addEventListener("click", () => {
-      glow = !glow;
-      try { localStorage.setItem("aanzpa-standalone-logo-glow", glow ? "on" : "off"); } catch {}
-      syncSwitch();
-      play();
-    });
-    for (const type of ["keydown", "pointerdown"]) {
-      window.addEventListener(type, event => {
-        if (!toggle.contains(event.target)) reveal(true);
-      });
+    function skipIntro() {
+      if (!motion.matches || scrollY > 1) reveal(true);
     }
-    window.addEventListener("scroll", syncSwitch, {passive: true});
-    window.addEventListener("orientationchange", () => reveal(true));
-    motion.addEventListener("change", syncSwitch);
-    syncSwitch();
-    if (root.classList.contains("logo-opening")) {
-      header.classList.add("mast-intro");
-      play();
-    }
+    window.addEventListener("scroll", skipIntro, {passive:true});
+    motion.addEventListener("change", skipIntro);
+    skipIntro();
+    if (root.classList.contains("logo-opening")) play();
     clearTimeout(window.logoFallback);
   }
 

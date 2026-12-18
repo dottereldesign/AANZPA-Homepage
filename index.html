@@ -29,9 +29,6 @@
   <link rel="stylesheet" href="assets/contact.css">
   <script src="assets/contact.js" defer></script>
   <script src="assets/studio-photos.js" defer></script>
-  <link rel="stylesheet" href="assets/photo-framing.css">
-  <script src="assets/photo-framing.js" defer></script>
-  <script src="assets/section-art.js" defer></script>
   <script src="assets/header-intro.js" defer></script>
   <link rel="stylesheet" href="assets/homepage-palette.css">
   <link rel="stylesheet" href="assets/dropdowns.css">
@@ -41,32 +38,42 @@
   <link rel="stylesheet" href="assets/fonts/pairings.css">
   <script src="assets/method-icons.js" defer></script>
   <script>
-    const paletteKey = 'aanzpa.standalone.theme';
     const radiusKey = 'aanzpa.standalone.radius';
     const fontKey = 'aanzpa.standalone.fonts.v2';
     try {
       const fonts = localStorage.getItem(fontKey);
       if (/^[12357]$/.test(fonts)) document.documentElement.dataset.fonts = fonts;
       if (localStorage.getItem(radiusKey) === 'straight') document.documentElement.classList.add('straight-corners');
-      const saved = localStorage.getItem(paletteKey);
-      if (saved === 'original') delete document.documentElement.dataset.theme;
-      else if (['sunset', 'forest', 'arc'].includes(saved)) document.documentElement.dataset.theme = saved;
     } catch {}
   </script>
 </head>
 <body class="wordmark">
   <header class="site-header"></header>
-  <button type="button" class="glow-switch" role="switch" aria-checked="true" title="Toggle glow and replay the logo" hidden>
-    Glow <span aria-hidden="true"></span>
-  </button>
   <main class="concept concept-1">
-   <section class="v1-hero hero" data-study="2">
+   <section class="v1-hero hero" data-study="2" data-arc="tide" data-arc-bg="charcoal">
     <div aria-hidden="true" class="hero-window">
     <div class="photo backdrop">
      <svg class="encounter-scene" viewBox="0 0 1536 1024" width="1536" height="1024" focusable="false">
       <defs>
        <!-- Keep the original print texture in all three moving pieces. -->
        <image id="encounter-print" href="assets/studies/threshold.webp" width="1536" height="1024"/>
+       <!-- Turn the red, orange and blue inks into opacity masks. The offsets
+            remove the plum paper, leaving the grain and shading of each ink. -->
+       <filter id="left-ink" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="0" y="0" width="480" height="1024">
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.55 0 0 0 -.27" result="grain"/>
+        <feFlood flood-color="var(--left-ink)"/>
+        <feComposite in2="grain" operator="in"/>
+       </filter>
+       <filter id="right-ink" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="1056" y="0" width="480" height="1024">
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1 .45 0 0 -.215" result="grain"/>
+        <feFlood flood-color="var(--right-ink)"/>
+        <feComposite in2="grain" operator="in"/>
+       </filter>
+       <filter id="arch-ink" color-interpolation-filters="sRGB" filterUnits="userSpaceOnUse" x="280" y="0" width="1050" height="360">
+        <feColorMatrix values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  -.35 0 1.25 0 -.16" result="grain"/>
+        <feFlood flood-color="var(--arch-ink)"/>
+        <feComposite in2="grain" operator="in"/>
+       </filter>
        <clipPath id="left-profile">
         <path d="M0 0H270L293 49Q343 138 298 177Q279 194 305 227L334 266
           C368 323 423 366 399 410S323 424 320 447Q315 470 322 512Q320 533 296 541
@@ -92,10 +99,14 @@
       <g clip-path="url(#arch-ends)" mask="url(#arch-reveal)"><use href="#encounter-print"/></g>
      </svg>
      <svg class="portrait profile-left" viewBox="0 0 480 1024" focusable="false">
-      <g clip-path="url(#left-profile)"><use href="#encounter-print"/></g>
+      <g clip-path="url(#left-profile)">
+       <use href="#encounter-print"/>
+      </g>
      </svg>
      <svg class="portrait profile-right" viewBox="1056 0 480 1024" focusable="false">
-      <g clip-path="url(#right-profile)"><use href="#encounter-print"/></g>
+      <g clip-path="url(#right-profile)">
+       <use href="#encounter-print"/>
+      </g>
      </svg>
     </div>
     </div>
@@ -106,7 +117,7 @@
       <strong>Australian and Aotearoa New&nbsp;Zealand Psychodrama Association</strong>
      </p>
      <p>
-      Explore a moment from your life. Step into another role. Discover what you might do differently.
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt.
      </p>
      <div class="hero-actions">
       <a class="pill light" href="https://aanzpa.org/membership-join/">Join us <span class="link-arrow" aria-hidden="true"></span></a>
@@ -269,7 +280,7 @@
     </section>
     </div>
    </section>
-   <section id="about" class="v1-about section">
+   <section id="about" class="v1-about section" data-study="studio">
     <div class="statement">
      <p class="kicker">Welcome to AANZPA</p>
      <h2>
@@ -398,7 +409,7 @@
     <div class="events-grid" id="events-track" tabindex="0" role="region" aria-label="Upcoming events">
      <a class="event-tile" href="https://aanzpa.org/event/introduction-to-psychodrama-2027/">
       <div class="event-cover">
-       <img loading="lazy" src="assets/events-2027/intro.webp" alt="">
+       <img loading="lazy" src="assets/events-2027/arc-doorway.webp" alt="">
        <span class="event-date"><b>30–31</b> <span>January</span> <small>2027</small></span>
       </div>
       <h3>Introduction to Psychodrama 2027</h3>
@@ -425,7 +436,7 @@
      </a>
      <a class="event-tile" href="https://aanzpa.org/event/psychodrama-workshop-craigieburn-forest-park/">
       <div class="event-cover">
-       <img loading="lazy" src="assets/events-2027/forest.webp" alt="">
+       <img loading="lazy" src="assets/events-2027/arc-craigieburn.webp" alt="">
        <span class="event-date"><b>15–18</b> <span>April</span> <small>2027</small></span>
       </div>
       <h3>Psychodrama Workshop Craigieburn Forest Park</h3>
@@ -519,7 +530,7 @@
     </div>
    </section>
   </main>
-  <template id="homepage-themes">
+  <template id="homepage-fonts">
     <div class="font-options" role="group" aria-label="Font pairing">
       <label for="font-pair">Fonts · Heading / Body</label>
       <div class="font-controls">
@@ -534,12 +545,6 @@
         <button type="button" aria-label="Next font pairing">→</button>
       </div>
       <output for="font-pair"><span></span><small></small></output>
-    </div>
-    <div class="palette-options" role="group" aria-label="Homepage colour theme">
-      <button class="palette-button" type="button" data-palette="original">Original</button>
-      <button class="palette-button" type="button" data-palette="sunset"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Sunset</button>
-      <button class="palette-button" type="button" data-palette="forest"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></span> Forest</button>
-      <button class="palette-button" type="button" data-palette="arc"><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span> Arc</button>
     </div>
   </template>
   <footer><div class="wrap">
@@ -612,7 +617,7 @@
           try { localStorage.setItem(radiusKey, straight ? 'straight' : 'rounded'); } catch {}
         });
         updateRadius();
-        menu.append(radius, document.querySelector('#homepage-themes').content);
+        menu.append(radius, document.querySelector('#homepage-fonts').content);
         const fonts = menu.querySelector('#font-pair');
         const sample = menu.querySelector('.font-options output');
         const [prev, next] = menu.querySelectorAll('.font-controls button');
@@ -637,42 +642,33 @@
         next.onclick = () => stepFonts(1);
       }
 
-      const paletteButtons = document.querySelectorAll('.palette-button');
-      const colours = {
-        original: {Stone:'#777872', Lime:'#cdf781', Cream:'#fffaf1', Lavender:'#ba97d1', White:'#fff'},
-        sunset: {Sky:'var(--sky)', Gold:'var(--sun)', Peach:'var(--peach)', Apricot:'#ffb290', White:'var(--white)'},
-        forest: {Cream:'var(--peach)', Orange:'var(--flame)', Gold:'var(--sun)', Sage:'#adc39b', White:'var(--white)'},
-        arc: {Turquoise:'var(--sky)', Violet:'var(--flame)', Tangerine:'var(--sun)', Mint:'#acf0e8', White:'var(--white)'}
-      };
+      const letteringKey = 'aanzpa.standalone.theme.lettering.arc';
+      const choices = Object.entries({
+        Turquoise: 'var(--sky)', Violet: 'var(--flame)', Tangerine: 'var(--sun)',
+        Mint: '#acf0e8', White: 'var(--white)'
+      });
       const swatches = document.querySelector('.wordmark-options');
       const lettering = document.querySelector('footer .giant');
-      const buttons = Array.from({length:5}, () => {
+      function choose(index) {
+        lettering.style.setProperty('--wordmark-colour', choices[index][1]);
+        buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
+      }
+      const buttons = choices.map(([name, value], i) => {
         const button = document.createElement('button');
         button.type = 'button';
+        button.title = name;
+        button.setAttribute('aria-label', name);
+        button.style.setProperty('--swatch', value);
+        button.onclick = () => {
+          choose(i);
+          try { localStorage.setItem(letteringKey, name); } catch {}
+        };
         swatches.append(button);
         return button;
       });
-      function updateLettering(theme) {
-        const choices = Object.entries(colours[theme]);
-        const key = paletteKey + '.lettering.' + theme;
-        let saved;
-        try { saved = localStorage.getItem(key); } catch {}
-        function choose(index) {
-          lettering.style.setProperty('--wordmark-colour', choices[index][1]);
-          buttons.forEach((button,i) => button.setAttribute('aria-pressed', String(i === index)));
-        }
-        buttons.forEach((button,i) => {
-          const [name, value] = choices[i];
-          button.title = name;
-          button.setAttribute('aria-label', name);
-          button.style.setProperty('--swatch',value);
-          button.onclick = () => {
-            choose(i);
-            try { localStorage.setItem(key,name); } catch {}
-          };
-        });
-        choose(Math.max(0,choices.findIndex(([name]) => name === saved)));
-      }
+      let saved;
+      try { saved = localStorage.getItem(letteringKey); } catch {}
+      choose(Math.max(0, choices.findIndex(([name]) => name === saved)));
       swatches.addEventListener('keydown', event => {
         if (!['ArrowLeft','ArrowRight'].includes(event.key)) return;
         event.preventDefault();
@@ -681,23 +677,6 @@
         button.focus({preventScroll:true});
         button.click();
       });
-      function showSelectedPalette() {
-        const theme = document.documentElement.dataset.theme || 'original';
-        updateLettering(theme);
-        for (const button of paletteButtons) {
-          button.setAttribute('aria-pressed', button.dataset.palette === theme);
-        }
-      }
-      showSelectedPalette();
-      for (const button of paletteButtons) {
-        button.addEventListener('click', () => {
-          const theme = button.dataset.palette;
-          if (theme === 'original') delete document.documentElement.dataset.theme;
-          else document.documentElement.dataset.theme = theme;
-          showSelectedPalette();
-          try { localStorage.setItem(paletteKey, theme); } catch {}
-        });
-      }
     });
   </script>
 </body>

@@ -1,4 +1,15 @@
 const header = document.querySelector(".site-header");
+if (document.body.classList.contains("wordmark")) {
+  let compact = 0;
+  function sizeHeader() {
+    const progress = Math.min(1, Math.max(0, scrollY / 88));
+    if (progress === compact) return;
+    compact = progress;
+    header.style.setProperty("--compact", progress);
+  }
+  sizeHeader();
+  window.addEventListener("scroll", sizeHeader, {passive: true});
+}
 const site = "https://aanzpa.org/";
 const link = (label, path, cls = "") =>
   `<a class="${cls}" href="${site}${path}">${label}</a>`;

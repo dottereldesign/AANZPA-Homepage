@@ -1,8 +1,51 @@
 body:has(.site-header) { justify-content:space-between; gap:clamp(50px,12vh,150px) }
 .site-header { --surface:#111210; --ink:#fafaf7; --muted:#cececa; --rule:#3c3d39; position:relative; z-index:2; background:var(--surface);color:var(--ink) }
+html:has(.wordmark) { scroll-padding-top:80px }
+.wordmark .site-header {
+  /* The dropdowns keep their own surface and ink colours. */
+  background:#fff;
+  position:sticky;
+  top:0;
+  z-index:20;
+  --compact:0;
+  --pad-cut:calc(12px * var(--compact));
+  --gap-cut:calc(10px * var(--compact));
+  /* Reserve the space removed from the header so the page doesn't jump. */
+  margin-bottom:calc(2 * var(--pad-cut) + var(--gap-cut));
+  box-shadow:0 2px 12px rgb(0 0 0 / calc(.12 * var(--compact)));
+  & .mast-logo, & .primary > a, & .subnav > summary, & .nav-toggle,
+  & .utility > :is(a,button), & .search-nav > summary { color:#000 }
+  & .mast-logo img { filter:brightness(0) }
+  & .nav-toggle, & .primary, & .subnav > summary::after { border-color:#000 }
+  & .nav-toggle span { color:inherit }
+}
+@media (min-width:981px) {
+  .wordmark .site-header .head-inner { --header-pad:calc(18px - var(--pad-cut)) }
+  .wordmark .site-header .utility { margin-bottom:calc(10px - var(--gap-cut)) }
+  .wordmark .site-header .mast-logo {
+    font-size:calc(clamp(27px,3.2vw,48px) * (1 - .25 * var(--compact)));
+  }
+}
+@media (max-width:980px) {
+  html:has(.wordmark) { scroll-padding-top:54px }
+  .wordmark .site-header { --pad-cut:calc(8px * var(--compact)); --gap-cut:0px }
+  .wordmark .site-header .head-inner { padding-block:calc(14px - var(--pad-cut)) }
+  .wordmark .site-header .mast-logo { font-size:calc(28px - 4px * var(--compact)) }
+  .wordmark .site-header:has(.nav-toggle[aria-expanded="true"]) { z-index:101 }
+  .wordmark .site-header .nav-shell {
+    max-height:calc(100dvh - 80px);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    margin-inline:-6px;
+    padding-inline:6px;
+    width:calc(100% + 12px);
+  }
+}
 .head-inner { max-width:1440px;margin:auto;padding:18px clamp(24px,4vw,72px);display:flex;align-items:center;gap:32px }
 .mast-logo { display:inline-flex;align-items:center;gap:12px;font-size:clamp(27px,3.2vw,48px);line-height:1;font-weight:730;letter-spacing:-.072em }
 .mast-logo img { width:1.28em;filter:brightness(0) invert(1) }
+.wordmark .mast-logo { min-height:1em }
+.wordmark .mast-logo > span { font-size:.92em; text-box:trim-both cap alphabetic }
 .mast-name,.nav-toggle { display:none }
 .nav-shell { margin-left:auto }
 .utility,.primary { display:flex;align-items:center;justify-content:flex-end;gap:clamp(16px,1.8vw,30px) }
@@ -37,7 +80,8 @@ body:has(.site-header) { justify-content:space-between; gap:clamp(50px,12vh,150p
 .wordmark .site-header .primary > a:hover,
 .wordmark .site-header .subnav summary:hover { opacity:.8 }
 .wordmark .site-header .search-nav summary { width:34px;justify-content:center;border-radius:50% }
-.wordmark .site-header .search-nav summary:hover { background:#ffffff20 }
+.wordmark .site-header .nav-toggle:hover,
+.wordmark .site-header .search-nav summary:hover { color:#000; background:#0000001f }
 .directory .site-header { --surface:#0a1015;--rule:#30373c }
 .directory .head-inner { display:grid;grid-template-columns:auto 1fr auto;gap:0 28px;padding-block:0 }
 .directory .mast-logo {padding-block:20px;font-size:30px}

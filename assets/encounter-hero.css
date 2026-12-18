@@ -17,32 +17,39 @@
   display: block;
   width: 100%;
   height: auto;
-  background: #2b0325;
 }
 .v1-hero[data-study="2"] .backdrop::after {
   content: "";
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(ellipse 43% 60% at 50% 30%, #05040caa, transparent),
-    linear-gradient(transparent min(43vw,57%), var(--stage) min(66vw,100%));
+  background: linear-gradient(transparent min(43vw,57%), var(--stage) min(66vw,100%));
 }
+
+/* The three animated print masks share one print texture. */
+.v1-hero[data-arc-bg="charcoal"] .hero-type { text-shadow: none }
+.v1-hero[data-arc] .profile-left use { filter: url(#left-ink) }
+.v1-hero[data-arc] .profile-right use { filter: url(#right-ink) }
+.v1-hero[data-arc] .encounter-scene use { filter: url(#arch-ink) }
+.v1-hero[data-arc] .hero-type :is(h1, .pill.outline) { color: inherit }
+.v1-hero[data-arc="tide"] .hero-window {
+  --stage: var(--wine);
+  --left-ink: color-mix(in srgb, var(--flame) 65%, white);
+  --right-ink: var(--sky);
+  --arch-ink: var(--sun);
+}
+
 @media (max-width: 760px) {
   .v1-hero[data-study="2"] .backdrop::after {
     background: linear-gradient(transparent 30vw, var(--stage) 59vw);
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .logo-opening .site-header:not(.mast-intro) .head-inner,
   .logo-opening .v1-hero .hero-type > :not(.landing),
   .logo-opening .agenda { visibility: hidden }
   .logo-opening .hero-symbol.landing {
     transform-origin: center;
     --landing: 800ms cubic-bezier(.65,0,.16,1) calc(var(--ring-time) - 240ms) backwards;
     animation: logo-land var(--landing);
-  }
-  .logo-opening .hero-symbol.landing.glowing {
-    animation: logo-land var(--landing), glow-pulse 500ms ease-in-out var(--ring-time);
   }
   .logo-opening .encounter-scene > g,
   .logo-opening .arch-stroke { display: none }
@@ -60,7 +67,7 @@
   .hero-arrival :is(.v1-hero .pill, .agenda):focus-within { animation: none }
   .arch-stroke {
     stroke-dasharray: 1 1;
-    animation: trace-encounter 850ms cubic-bezier(.46,.05,.28,1) var(--arch-start, 850ms) backwards;
+    animation: trace-encounter 850ms cubic-bezier(.46,.05,.28,1) var(--arch-start, 850ms) both;
   }
   .v1-hero[data-study="2"] .portrait {
     animation: meet-in-centre 850ms cubic-bezier(.38,.05,.24,1) backwards;
@@ -70,10 +77,6 @@
     transform: translate3d(var(--entry), 0, 0);
     will-change: transform;
   }
-}
-@keyframes glow-pulse {
-  0%, 100% { filter: none }
-  26% { filter: drop-shadow(0 0 1.6px #e3eeff8c) drop-shadow(0 0 7px #94bbff78) }
 }
 @keyframes logo-land {
   from { transform: translateY(var(--opening-y)) scale(var(--opening-scale)) }
@@ -87,24 +90,4 @@
 @keyframes meet-in-centre {
   from { transform: translate3d(var(--entry), 0, 0) }
   to { transform: translate3d(0, 0, 0) }
-}
-.glow-switch:not([hidden]) {
-  position: fixed; z-index: 98; right: 60px; bottom: 8px;
-  display: flex; align-items: center; gap: 10px; height: 44px; padding: 0 14px;
-  background: #202638; color: white; border-radius: 8px; border: 0;
-  box-shadow: 0 4px 18px #10172336, inset 0 0 0 1px #ffffff38;
-  cursor: pointer; font: 530 14px/1 Inter,sans-serif;
-}
-.glow-switch span { width: 32px; height: 18px; border-radius: 12px; background: #697186; padding: 3px }
-.glow-switch span::before {
-  content: ""; display: block; width: 12px; height: 12px; border-radius: 50%;
-  background: white; transition: transform .18s ease;
-}
-.glow-switch[aria-checked="true"] span { background: #acccff }
-.glow-switch[aria-checked="true"] span::before { background: #202638; transform: translateX(14px) }
-.glow-switch:hover { background: #30394f }
-.glow-switch:focus-visible { outline: 2px solid white; outline-offset: -4px }
-body:has(.page-switcher.is-open) .glow-switch { visibility: hidden }
-@media (max-width: 760px) {
-  .glow-switch:not([hidden]) { right: 8px; bottom: 60px; padding: 0 11px }
 }

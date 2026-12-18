@@ -4,12 +4,11 @@
   background:var(--wash);color:var(--ink);padding:var(--section-space) var(--edge);
   overflow:clip;isolation:isolate;position:relative
 }
-/* Both steps size the same grid tracks, including when headings wrap. */
+/* The opening cards take only the space they need. */
 #regions {display:grid;grid-template-columns:minmax(0,1fr)}
 #regions .city-head {grid-area:1 / 1;align-content:start}
-#regions :is(.finder-choices,.city-panels) {grid-area:2 / 1}
-#regions > [inert] {visibility:hidden}
-#regions .finder-choices {align-self:start}
+#regions :is(.finder-choices,.city-panels) {grid-area:2 / 1;align-self:start}
+#regions > [inert] {display:none}
 #regions > * {overflow-anchor:none}
 .city-tools {display:flex;width:fit-content;align-items:center;margin:0 auto 44px;background:white;color:#171819;box-shadow:0 2px 16px #0002;border-radius:40px;padding:4px}
 .city-tools :is(button,select) {border:0;background:none;color:inherit;cursor:pointer;font:600 13px Inter,sans-serif;height:38px}
@@ -20,6 +19,9 @@
 .city-head {display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:42px}
 .city-head .regions-step {width:100%;font-size:13px;letter-spacing:.09em;text-transform:uppercase;font-weight:650}
 .city-head h2 {width:100%}
+#location-heading {display:grid;grid-template-columns:minmax(0,1fr)}
+#location-heading span {grid-area:1 / 1}
+#location-heading [inert] {visibility:hidden}
 .regions-intro {max-width:72ch;text-wrap:balance}
 .city-head a,.city-head button,.back-city {font-size:14px;font-weight:600;color:inherit;background:none;padding:12px 16px;border:1px solid var(--rule);border-radius:32px}
 .city-head .change-country:not([hidden]) {
@@ -29,21 +31,22 @@
 }
 .city-head .change-country:is(:hover,:focus-visible) {background:#393b43;color:#fff}
 .city-head .change-country:focus-visible {outline:2px solid var(--ink);outline-offset:3px}
-@media (prefers-reduced-motion:no-preference) {
-  .change-country svg {transition:transform .18s ease}
-  .change-country:hover svg {transform:translateX(-3px)}
-}
 .city-head a {order:2}
 .city-head button:hover,.back-city:hover,.city-head a:hover {background:var(--soft)}
 .city-panels {position:relative;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3vw;align-items:start}
+/* Stack the list and detail views in one cell. The tallest sizes steps 2–4. */
+.finder-results {pointer-events:none}
+.finder-results .place-side {grid-area:1 / 2;pointer-events:auto}
+.finder-results [inert] {visibility:hidden}
+.finder-results .map-space {display:none}
 .place-card {position:relative;transform-origin:top left;border-top:1px solid var(--rule);--outline:url(AUS.svg)}
 .place-card:nth-child(2) {--outline:url(NZL.svg)}
 .place-card.leaving {position:absolute;top:0;opacity:0;pointer-events:none}
-.country-choice {display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;font-size:clamp(22px,2.1vw,34px);font-weight:590;letter-spacing:-.045em;padding:20px 0;border-radius:0}
+:is(.country-choice,.map-label) {display:flex;align-items:center;justify-content:space-between;text-align:left;width:100%;font-size:clamp(22px,2.1vw,34px);font-weight:590;letter-spacing:-.045em;padding:20px 0;border-radius:0}
 #regions .country-choice {background:none;color:inherit}
 .country-choice:enabled::after {content:"";position:absolute;inset:0;z-index:2}
 .country-choice:disabled {opacity:1;cursor:default}
-.country-choice span+span {display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;width:1.7em;height:1.7em;flex:none}
+:is(.country-choice,.map-label) span+span {display:grid;place-items:center;border:1px solid var(--rule);border-radius:50%;width:1.7em;height:1.7em;flex:none}
 .country-choice:disabled span+span {visibility:hidden}
 .place-map {position:relative;isolation:isolate}
 .place-map:before,.place-map:after {content:"";position:absolute;inset:0;mask:var(--outline) center/contain no-repeat;background:var(--land);z-index:-1;transition:transform .35s}
@@ -65,7 +68,7 @@
 .city-list,.place-side ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 24px;margin-top:26px}
 .city-list button,.place-side li {display:flex;align-items:center;gap:12px;border-radius:0;border-top:1px solid var(--rule);padding:17px 0;margin:0;text-align:left;font-size:clamp(15px,1.25vw,20px);font-weight:540;letter-spacing:-.025em}
 #regions .city-list button {color:inherit;background:none}
-#regions .city-list button:is(:hover,:focus-visible) {color:var(--pin);text-decoration:underline;text-underline-offset:4px}
+#regions .city-list button:is(:hover,:focus-visible) {color:var(--pin)}
 .city-list span:first-child {font-size:12px;opacity:.74}
 .city-list span:last-child {margin-left:auto}
 .place-side li span {background:var(--soft);border-radius:50%;width:42px;height:42px;flex:none;display:grid;place-items:center;font-size:13px;font-weight:650}
@@ -75,8 +78,12 @@
 #regions .place-map:before {background:linear-gradient(110deg,#ffb68e,#ffe2bd 60%,#feb49f)}
 #regions .place-card:nth-child(2) .place-map:before {background:linear-gradient(45deg,#78bcb3,#c5e3cd)}
 @media(max-width:1100px){
- .city-panels:has(.chosen) {grid-template-columns:1fr}
- .place-card.chosen,.place-side {width:100%;max-width:680px;margin:auto}
+ .city-panels:has(.chosen),.finder-results {grid-template-columns:1fr}
+ .finder-results .place-side {grid-area:2 / 1}
+ /* Match the full-width map and country heading above the list. */
+ .finder-results .map-space {display:block;width:100%;max-width:680px;border-top:1px solid transparent}
+ .map-space::after {content:"";display:block;aspect-ratio:3 / 2}
+ .place-card.chosen,.place-side {width:100%;max-width:680px;margin-inline:auto}
  .place-side {padding:20px 4px}
  .city-panels {gap:26px}
 }
@@ -86,7 +93,7 @@
  .city-tools {margin-bottom:32px}
  .city-panels {grid-template-columns:1fr}
  .place-card:not(.chosen) {display:grid;grid-template-columns:1.2fr 1fr;align-items:center}
- #regions .country-choice {font-size:20px;letter-spacing:-.035em;gap:6px}
+ #regions :is(.country-choice,.map-label) {font-size:20px;letter-spacing:-.035em;gap:6px}
  .place-card:not(.chosen) .country-choice span+span {display:none}
  .city-list,.place-side ul {gap:0 12px}
  .place-side li,.city-list button {font-size:15px;gap:7px}
@@ -109,11 +116,11 @@
 #regions[data-mode="regions"] .chosen .place-map>svg,
 #regions[data-mode="regions"] .chosen .place-map:after {display:none}
 .finder-choices {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2vw,32px)}
-.finder-choices button {display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(32px,5vw,80px) 12px;padding:clamp(22px,3vw,46px);background:var(--soft);color:inherit;text-align:left;font-weight:570;letter-spacing:-.045em;font-size:clamp(22px,2.6vw,40px);line-height:1.13;border-radius:26px;transition:transform .25s}
+.finder-choices button {display:grid;grid-template-columns:1fr auto;align-items:center;gap:clamp(32px,5vw,80px) 12px;padding:clamp(22px,3vw,46px);background:var(--soft);color:inherit;text-align:left;font-weight:570;letter-spacing:-.045em;font-size:clamp(22px,2.6vw,40px);line-height:1.13;border-radius:26px;transition:background-color .25s,color .25s}
 .finder-choices button+button {background:color-mix(in srgb,var(--pin) 14%,var(--wash))}
 .finder-choices svg {width:clamp(48px,5vw,78px);grid-column:1/-1;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .finder-choices span:last-child {border-radius:50%;border:1px solid var(--rule);display:grid;place-items:center;width:1.7em;height:1.7em}
-.finder-choices button:is(:hover,:focus-visible) {background:var(--ink);color:var(--wash);transform:translateY(-4px)}
+.finder-choices button:is(:hover,:focus-visible) {background:var(--ink);color:var(--wash)}
 #regions[data-mode="regions"] .chosen .place-map:before {background:var(--rule)}
 #regions[data-mode="regions"] .chosen .area-map {display:block;position:relative}
 .area-fills {mask:var(--outline) center/contain no-repeat}
@@ -127,7 +134,7 @@
 .area-list button {display:flex;align-items:center;gap:14px;background:none;width:100%;color:inherit;border-top:1px solid var(--rule);padding:14px 0;border-radius:0;font-size:clamp(16px,1.4vw,21px);text-align:left;font-weight:550}
 .area-list button span:first-child {border-radius:50%;background:var(--swatch);color:#171819;font-size:14px;width:32px;height:32px;display:grid;place-items:center;flex:none}
 .area-list button span:last-child {margin-left:auto}
-.area-list button:is(:hover,:focus-visible) {color:var(--pin);text-decoration:underline;text-underline-offset:4px}
+.area-list button:is(:hover,:focus-visible) {color:var(--pin)}
 .committee-heading {border-left:8px solid var(--swatch);padding-left:16px;overflow-wrap:anywhere}
 .place-side dl {display:grid;grid-template-columns: minmax(105px,28%) 1fr;gap:14px 18px;line-height:1.5;margin:24px 0;border-block:1px solid var(--rule);padding:22px 0}
 .place-side dt {font-weight:630}

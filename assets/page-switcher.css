@@ -54,7 +54,7 @@
   font:inherit; color:inherit; background:none; padding:0; border:0; border-radius:0; cursor:pointer;
 }
 .utility .preview-logout {min-height:34px}
-.preview-logout:hover {text-decoration:underline; text-underline-offset:.22em}
+.preview-logout:hover {opacity:.8}
 @media (prefers-reduced-motion:no-preference) {
   .preview-switch i::before {transition:transform .2s ease}
 }
@@ -74,14 +74,7 @@
   opacity: 0; transition: opacity 150ms ease;
 }
 .is-open .switcher-links { opacity: 1; transition-delay: 80ms }
-.page-switcher .switcher-links a {
-  box-sizing: border-box; display: flex; align-items: center; justify-content: space-between;
-  min-height: 44px; padding: 7px 10px; color: inherit; white-space: nowrap;
-  border-radius: 5px; text-decoration: none;
-}
-.page-switcher .switcher-links a:hover,.page-switcher a[aria-current="page"] { background: #ffffff19 }
-.page-switcher a[aria-current="page"]::after { content: ""; width: 6px; height: 6px; border-radius: 50%; background: #fff }
-.page-switcher :is(a,button):focus-visible { outline: 2px solid #fff; outline-offset: -3px }
+.page-switcher button:focus-visible { outline: 2px solid #fff; outline-offset: -3px }
 @media (prefers-reduced-motion: reduce) {
   .page-switcher,.switcher-links,.switcher-icon::before,.switcher-icon::after { transition: none }
 }

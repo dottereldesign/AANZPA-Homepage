@@ -24,6 +24,7 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .concept .pill.light {background:white;color:#1b241e}
 .concept .pill.outline {background:transparent;border-color:currentColor;color:inherit}
 .concept a:hover {text-underline-offset:.24em}
+.wordmark :is(.pill, .text-link, .j-design a, .events-links a, footer .join):hover {text-decoration:none}
 .link-arrow {display:inline-flex;flex:none;vertical-align:middle;align-items:center}
 .link-arrow::before {
   content:"";
@@ -44,7 +45,7 @@ body:has(.concept) {gap:0;justify-content:flex-start}
 .v1-hero .hero-actions {display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 .v1-hero .hero-actions .pill {justify-content:center;min-width:8.5em;text-shadow:none}
 .v1-hero .hero-actions .outline {color:white;background:transparent;border-color:currentColor}
-.v1-hero .hero-actions .outline:hover {text-decoration:underline}
+.v1-hero .hero-actions .outline:hover {background:#ffffff20}
 .v1-hero .hero-actions .pill:focus-visible {outline:2px solid white;outline-offset:4px}
 @media (prefers-reduced-motion:no-preference) {
   html:has(#whats-on:target) {scroll-behavior:smooth}
@@ -108,7 +109,7 @@ body:has(.concept) {gap:0;justify-content:flex-start}
   color:var(--white,#fffaf1);
   background:var(--wine,#303129);
 }
-#research h2 a {display:flex;gap:.36em;align-items:center}
+#research h2 a {display:flex;gap:.36em;align-items:center;text-decoration:none}
 #research svg {width:1.15em;color:var(--sky,#cdf781)}
 #research p, .regions-intro {font-size:clamp(16px,1.25vw,20px);font-weight:400}
 #research p {text-wrap:pretty;max-width:52ch}
